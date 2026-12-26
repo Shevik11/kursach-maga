@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>План курсової роботи</title>
+<meta name="claude:search" content="Інтерактивна блоксхема плану курсової роботи про семантичні аномалії у графах знань. 12 кроків-блоків у чотирьох кольорових фазах: основа, датасет, експеримент, оформлення. Натискання на блок відкриває підкроки та критерій готовності. Також: roadmap, flowchart, покроковий план.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#f3f4f6);--code:light-dark(#efefef,#1e232c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
+header,.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+header{padding-block:32px 28px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800;margin:0 0 12px;text-wrap:balance}
+header p{max-width:66ch;margin:0 0 18px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.plain{min-height:44px;padding:8px 18px;border:2px solid currentColor;border-radius:8px;background:none;font-weight:600}
+section{position:relative;padding-block:28px 40px;background:var(--c);color:var(--t)}
+section button:focus-visible{outline-color:var(--t)}
+section+section::before{content:"";position:absolute;top:-1px;left:50%;translate:-50%;border:18px solid transparent;border-top-color:var(--prev);border-bottom:0}
+.a{--c:#0a50e0;--t:#fff}.b{--c:#ffb400;--t:#111;--prev:#0a50e0}.c{--c:#d3201a;--t:#fff;--prev:#ffb400}.d{--c:#007a45;--t:#fff;--prev:#d3201a}
+.head{display:flex;flex-wrap:wrap;gap:0 14px;align-items:baseline;margin-bottom:16px}
+h2{margin:0;font-size:26px;line-height:1.2;font-weight:800}
+.flow{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-auto-flow:dense;gap:16px 34px}
+.step{position:relative;display:flex;flex-direction:column;gap:6px;min-height:132px;padding:14px 16px;text-align:left;background:var(--bg);color:var(--ink);border:0;border-radius:10px}
+.step b{font-size:30px;line-height:1;font-weight:800}
+.step span{font-weight:600;line-height:1.25}
+.step i{margin-top:auto;font-style:normal;font-size:14px}
+.step[aria-expanded=true]{box-shadow:0 0 0 4px var(--c),0 0 0 8px var(--t)}
+.step:not(.last)::after{content:"";position:absolute;left:calc(100% + 10px);top:50%;translate:0 -50%;border:10px solid transparent;border-left:15px solid var(--t);border-right:0}
+.sub{grid-column:1/-1;background:var(--bg);color:var(--ink);border-radius:10px;padding:20px clamp(16px,3vw,28px);margin-top:4px}
+.sub[hidden]{display:none}
+h3{margin:0 0 10px;font-size:20px;line-height:1.25}
+ol{margin:0;padding-left:1.5em;max-width:75ch}li{padding:4px 0 4px 4px}li::marker{font-weight:800}
+.done{margin:14px 0 0;padding-top:12px;border-top:2px solid var(--ink);max-width:75ch}
+pre{overflow-x:auto;background:var(--code);padding:14px;border-radius:8px;font:14px/1.5 ui-monospace,Consolas,monospace;margin:14px 0 10px}
+.back{margin-top:20px}
+@media(max-width:640px){.flow{grid-template-columns:minmax(0,1fr);gap:32px}.step{min-height:0}.sub{margin-top:-18px}
+.step:not(.last)::after{left:50%;top:calc(100% + 10px);translate:-50% 0;border:10px solid transparent;border-top:14px solid var(--t);border-bottom:0}
+.step[aria-expanded=true]::after{display:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>План курсової роботи</h1>
+<p>Класифікація семантичних аномалій у структурованих моделях знань: огляд підходів та побудова розміченого набору даних. Натисніть на блок, щоб побачити підкроки.</p>
+<button class="plain" id="all" type="button">Розгорнути всі</button>
+</header>
+<main id="main"></main>
+<script>
+{
+const sparql=`SELECT ?a ?b WHERE {
+  ?a wdt:P279 ?b .
+  ?b wdt:P279 ?a .
+  FILTER(STR(?a) < STR(?b))
+} LIMIT 200`;
+const phases=[
+["a","Основа","тижні 1–4",[
+ ["Підготувати середовище",["Створити папки literature/, data/raw/, data/labeled/, src/, results/ і файл notes.md","Встановити Python і Java (потрібна для owlready2)","Встановити rdflib, pyshacl, owlready2, SPARQLWrapper, pandas, scikit-learn","Виконати тестові запити до Wikidata і DBpedia"],"обидва тестові запити повертають дані."],
+ ["Зібрати літературу",["Записати пошукові запити, бази та критерії відбору до початку пошуку","Провести пошук і зафіксувати, скільки праць знайдено","Прибрати дублікати, відібрати за анотаціями, потім за повним текстом, записуючи кількість на кожному етапі","Занести 30–50 праць у таблицю: метод, типи аномалій, дані, метрики, обмеження"],"таблицю праць заповнено."],
+ ["Скласти таксономію",["Виписати всі типи помилок із таблиці літератури","Звести їх до 5 класів: порушення domain/range, невідповідність типів, суперечності, циклічні ієрархії, неправдоподібні трипли","Для кожного класу дати визначення, 3 приклади й 1 схожий приклад, що до нього не належить","Скласти дерево рішень для спірних випадків"],"будь-який приклад отримує рівно один основний клас."]]],
+["b","Датасет","тижні 5–7",[
+ ["Зібрати кандидатів",["Обрати 2 домени, наприклад людей і географію","Написати SPARQL-запит на кожен клас, який можна знайти правилом (приклад для циклів нижче)","Неправдоподібні трипли взяти з історії виправлень або створити заміною об’єкта на інший того самого типу","Додати випадкову вибірку триплів, не відібраних правилами","Для кожного кандидата записати джерело і дату отримання"],"є близько 1500 кандидатів із джерелом і датою.",sparql],
+ ["Провести пілотну розмітку",["Домовитися з другим анотатором","Незалежно розмітити ті самі 50 прикладів","Порахувати Cohen’s κ","Розібрати розбіжності та уточнити інструкцію"],"κ ≥ 0,7. Якщо менше, поверніться до кроку 3."],
+ ["Розмітити весь набір",["Розмітити 600–1000 прикладів: близько 100 на клас і 300 або більше коректних","Дати другому анотатору незалежно розмітити 20–30%","Порахувати фінальну κ і узгодити розбіжності","Зберегти CSV або JSONL та статистику за класами і джерелами"],"є фінальний файл, κ і статистика."],
+ ["Розділити дані",["Відкласти 20% для налаштування правил і порогів","Залишити 80% для тесту","Перевірити, що пропорції класів збережено","Зафіксувати тестову частину"],"тестову частину зафіксовано і ви її більше не змінюєте."]]],
+["c","Експеримент","тижні 8–9",[
+ ["Запустити базові методи",["Правила SHACL/SPARQL","OWL-міркувач","Статистика типів","За наявності часу: ембединги або LLM","Записати результати всіх методів в однаковому форматі: id, prediction, score"],"є передбачення щонайменше трьох методів."],
+ ["Порахувати результати",["Порахувати precision, recall і F1 загалом","Порахувати recall для кожного класу","Порівняти окремо природні та синтетичні аномалії","Побудувати матрицю «метод × клас»"],"матриця «метод × клас» заповнена."],
+ ["Розібрати помилки",["Взяти 10–15 пропусків і хибних спрацювань","Пояснити причину кожної помилки","Сформулювати, що базові методи не покривають: це місток до магістерської"],"гіпотезу підтверджено або спростовано цифрами."]]],
+["d","Оформлення","тижні 10–12",[
+ ["Написати текст",["Таксономія","Датасет","Експеримент","Огляд літератури","Теоретичні основи","Висновки","Вступ"],"усі розділи написано."],
+ ["Завершити роботу",["Оформити за методичкою кафедри","Перевірити список джерел","Пройти перевірку на плагіат","Підготувати презентацію","Опублікувати датасет з описом і ліцензією"],"роботу, презентацію і датасет готово до захисту."]]]];
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const subs=n=>n+(n<5?" підкроки":" підкроків");
+let k=0;
+const main=document.getElementById("main");
+main.innerHTML=phases.map(([cls,name,weeks,steps])=>`<section class="${cls}"><div class="in"><div class="head"><h2>${name}</h2><span>${weeks}</span></div><div class="flow" style="--n:${steps.length}">${steps.map(([t,list,done,code],i)=>{k++;return `<button type="button" class="step${i==steps.length-1?" last":""}" id="s${k}" aria-expanded="false" aria-controls="d${k}"><b>${k}</b><span>${t}</span><i>${subs(list.length)}</i></button><div class="sub" id="d${k}" hidden><h3>Крок ${k}. ${t}</h3><ol>${list.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${code?`<pre><code>${esc(code)}</code></pre><button type="button" class="plain" id="copy">Копіювати запит</button>`:""}<p class="done"><strong>Готово, коли</strong> ${esc(done)}</p></div>`}).join("")}</div>${cls=="b"?'<button type="button" class="plain back" id="back">Якщо κ &lt; 0,7: від кроку 5 назад до кроку 3</button>':""}</div></section>`).join("");
+const all=document.getElementById("all"),btns=[...document.querySelectorAll(".step")];
+const set=(b,on)=>{b.setAttribute("aria-expanded",on);document.getElementById(b.getAttribute("aria-controls")).hidden=!on};
+const isOpen=b=>b.getAttribute("aria-expanded")=="true";
+const label=()=>all.textContent=btns.every(isOpen)?"Згорнути всі":"Розгорнути всі";
+const only=(b,on)=>{b.parentNode.querySelectorAll(".step").forEach(x=>set(x,x==b&&on));label()};
+btns.forEach(b=>b.onclick=()=>only(b,!isOpen(b)));
+all.onclick=()=>{const on=!btns.every(isOpen);btns.forEach(b=>set(b,on));label()};
+document.getElementById("back").onclick=()=>{only(btns[2],true);btns[2].scrollIntoView({block:"center"});btns[2].focus({preventScroll:true})};
+document.getElementById("copy").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(sparql);b.textContent="Скопійовано"}catch{b.textContent="Не вдалося, виділіть текст вручну"}setTimeout(()=>b.textContent="Копіювати запит",2000)};
+only(btns[0],true);
+}
+</script>
+</body>
+</html>

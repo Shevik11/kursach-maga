@@ -1,0 +1,13 @@
+[project]
+name = "kursach"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "jdk4py>=25.0.5.1",
+    "owlready2>=0.51",
+    "pandas>=3.1.2",
+    "pyshacl>=0.40.2",
+    "rdflib>=7.6.0",
+    "scikit-learn>=1.10.0",
+    "sparqlwrapper>=2.0.0",
+]

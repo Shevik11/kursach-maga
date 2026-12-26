@@ -1,0 +1,33 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+
+# Секрети
+.env
+.env.*
+!.env.example
+
+# Бази owlready2
+*.sqlite3
+*.sqlite3-journal
+
+# Великі дампи графів
+*.nt.gz
+*.ttl.bz2
+*.hdt
+
+# Статті: PDF захищені авторським правом
+literature/**/*.pdf
+
+# Редактори, ОС, локальні налаштування
+.vscode/
+.idea/
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
