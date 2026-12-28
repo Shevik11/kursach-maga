@@ -68,7 +68,7 @@ def main() -> int:
     if empty:
         raise SystemExit(f"\nНабір ще не зібрано: заповніть agreed_label у disagreements.csv для {len(empty)} триплів: "
                          + ", ".join(empty[:10]))
-    first = author | first_pilot
+    first = first_pilot | author  # мітка кроку 6 новіша за пілотну
     result = []
     for c in table(OUT):
         i = c["id"]

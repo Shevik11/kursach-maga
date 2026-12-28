@@ -1,31 +1,31 @@
 ﻿method,truth,ієрархії,типи,domain/range,неправдоподібні,суперечності,не аномалія
 shacl_official,ієрархії,79,0,0,0,0,0
-shacl_official,типи,0,13,0,0,0,76
+shacl_official,типи,0,13,0,0,0,77
 shacl_official,domain/range,0,0,47,0,0,30
 shacl_official,неправдоподібні,0,0,5,2,10,48
 shacl_official,суперечності,0,0,1,0,37,45
-shacl_official,не аномалія,1,0,28,0,2,217
+shacl_official,не аномалія,1,0,28,0,2,216
 shacl_own,ієрархії,79,0,0,0,0,0
-shacl_own,типи,0,73,0,0,0,16
+shacl_own,типи,0,73,0,0,0,17
 shacl_own,domain/range,0,0,73,0,0,4
 shacl_own,неправдоподібні,0,0,0,58,0,7
 shacl_own,суперечності,0,1,1,0,80,1
-shacl_own,не аномалія,1,0,17,8,3,219
+shacl_own,не аномалія,1,0,17,8,3,218
 owl_official,ієрархії,0,0,0,0,0,79
-owl_official,типи,0,11,0,0,0,78
+owl_official,типи,0,11,0,0,0,79
 owl_official,domain/range,0,0,5,0,0,72
 owl_official,неправдоподібні,0,0,0,0,0,65
 owl_official,суперечності,0,0,0,0,0,83
-owl_official,не аномалія,0,0,1,0,0,247
+owl_official,не аномалія,0,0,1,0,0,246
 owl_own,ієрархії,0,0,0,0,0,79
-owl_own,типи,0,62,0,0,0,27
+owl_own,типи,0,62,0,0,0,28
 owl_own,domain/range,0,0,43,0,0,34
 owl_own,неправдоподібні,0,0,0,0,0,65
 owl_own,суперечності,0,1,0,0,0,82
-owl_own,не аномалія,0,1,5,0,0,242
+owl_own,не аномалія,0,1,5,0,0,241
 type_stats,ієрархії,0,0,22,0,0,57
-type_stats,типи,0,70,0,0,0,19
+type_stats,типи,0,71,0,0,0,19
 type_stats,domain/range,0,0,62,0,0,15
 type_stats,неправдоподібні,0,0,0,40,0,25
 type_stats,суперечності,0,1,16,0,0,66
-type_stats,не аномалія,0,9,52,5,0,182
+type_stats,не аномалія,0,8,52,5,0,182
