@@ -1,0 +1,36 @@
+﻿id,subject,predicate,object,label_1,label_2,proposal,reason
+K0001,Q11233055,programmed in,Delphi,недолік схеми,норма,недолік схеми,"середовище чи компілятор замість мови, але факт правильний"
+K0058,Apple Podcasts,dbo:latestReleaseDate,2021-10-25,норма,хибний факт,норма,джерело підтверджує факт
+K0082,MPattern,country of origin,Spain,норма,хибний факт,норма,джерело підтверджує факт
+K0167,Label (command),dbo:genre,Command (computing),норма,недолік схеми,норма,"в об'єкта лише бракує типу «жанр», а пропущений тип не аномалія"
+K0217,Babel,developer,William Shakespeare,неправдоподібні,domain/range,неправдоподібні,"людина може бути розробником, але ця жила за століття до програми"
+K0273,De Volkskrant,inception,1919-10-02,норма,хибний факт,норма,джерело підтверджує факт
+K0317,Wii Shop Channel,inception,2009-12-12,норма,суперечності,норма,правило 10: дати запуску в різних регіонах
+K0409,AnalyzeG,developer,AnalyzeG,норма,domain/range,domain/range,правило 11: програма вказана розробником самої себе
+K0424,Direct Rendering Infrastructure  DRI  1,dbo:latestReleaseDate,2012-07-11,норма,суперечності,норма,правило 6: дати належать різним версіям
+K0428,OpenText Together,dbo:programmingLanguage,Java,domain/range,хибний факт,domain/range,місце замість мови програмування або розробника
+K0470,Simple Desktop Display Manager,dbo:developer,LXQt,domain/range,недолік схеми,domain/range,правило 11: стільниця або ОС замість розробника
+K0486,Mariam Sagnon,operating system,Wireshark,domain/range,суперечності,domain/range,людина не має операційної системи
+K0495,TSS (operating system),dbo:developer,Rome,domain/range,суперечності,domain/range,місце замість мови програмування або розробника
+K0569,Management and Economic Simulation Exercise,rdf:type,dbo:Event,типи,норма,типи,"спірне: за описом це програма, а не подія"
+K0782,Rhino (JavaScript engine),dbp:developer,1997,типи,суперечності,типи,число 1997 стоїть замість розробника
+K0786,input method,subclass of,kanji-kana mixed conversion,ієрархії,норма,ієрархії,трипл замикає коло
+K0838,UdaanBill,developer,UdaanBill,domain/range,норма,domain/range,правило 11: програма вказана розробником самої себе
+K0847,emacs-treeview,inception,2019-04-08,суперечності,хибний факт,суперечності,правило 10: дві різні дати створення
+K0864,Federated Wiki,inception,2013-12-07,суперечності,хибний факт,суперечності,правило 10: дві різні дати створення
+K0918,TSS (operating system),dbo:developer,Plato,неправдоподібні,domain/range,неправдоподібні,"людина може бути розробником, але ця жила за століття до програми"
+K0938,SuiteDash,inception,2015,суперечності,хибний факт,суперечності,правило 10: дві різні дати створення
+K0993,HAMMER2,developer,DragonFly BSD,domain/range,недолік схеми,domain/range,правило 11: стільниця або ОС замість розробника
+K1027,Saudira,location of formation,Yogyakarta,недолік схеми,норма,недолік схеми,"властивість для організацій, а факт правдоподібний"
+K1075,Isadora (software),dbo:latestReleaseVersion,3.2.6,норма,хибний факт,норма,джерело підтверджує факт
+K1119,Annuaire de la noblesse de France et des maisons souveraines de l'Europe,inception,1854,норма,хибний факт,хибний факт,"щорічник виходить з 1843 року, а не з 1854"
+K1188,Photo Gear News,number of viewers/listeners,7384700,норма,хибний факт,норма,"джерела, що спростовує число, немає"
+K1221,Wikicurrícula Uy,based on,Wikicurricula,суперечності,хибний факт,суперечності,взаємне «ґрунтується на» неможливе
+K1228,android-tools,programmed in,CMake,недолік схеми,domain/range,недолік схеми,"спірне: CMake має власну мову, але записаний як система збірки"
+K1286,Blender,publication date,1994-01-02,суперечності,хибний факт,суперечності,"опубліковано 1994, а створено 1998"
+K1299,-ElsevierSoftwareX-,instance of,software,норма,типи,норма,за описом це справді програма
+K1317,ExtendScript,dbo:latestReleaseVersion,4.0.0.1 (CC),недолік схеми,норма,недолік схеми,"версія правильна, але мова не належить до програм"
+K1352,BinTube,dbo:genre,Newsreader (Usenet),норма,недолік схеми,норма,"в об'єкта лише бракує типу «жанр», а пропущений тип не аномалія"
+K1379,ArcGIS,programmed in,Visual C++,недолік схеми,норма,недолік схеми,"середовище чи компілятор замість мови, але факт правильний"
+K1420,GameTap,dbo:developer,Metaboli,недолік схеми,норма,недолік схеми,"правило 11, той самий приклад"
+K1441,3dRudder Driver for SteamVR,developer,Plato,неправдоподібні,domain/range,неправдоподібні,"людина може бути розробником, але ця жила за століття до програми"

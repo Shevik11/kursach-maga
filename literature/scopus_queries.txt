@@ -1,0 +1,9 @@
+Q1:
+TITLE-ABS(("knowledge graph" OR "knowledge graphs" OR "linked data" OR "wikidata" OR "dbpedia")) AND TITLE-ABS(("error detection" OR "detecting errors" OR "erroneous triples" OR "incorrect triples" OR "noisy triples" OR "noise detection" OR "confidence-aware" OR "anomaly detection" OR "inconsistency detection" OR "constraint violations" OR "relation assertion errors" OR "triple trustworthiness")) AND PUBYEAR > 2015 AND PUBYEAR < 2027 AND LANGUAGE(english) AND SUBJAREA(COMP)
+
+Q2:
+TITLE(("knowledge graph" OR "knowledge graphs" OR "linked data" OR "wikidata" OR "dbpedia")) AND TITLE(("quality assessment" OR "data quality" OR "quality management" OR "refinement" OR "SHACL" OR "property constraints" OR "quality of")) AND PUBYEAR > 2015 AND PUBYEAR < 2027 AND LANGUAGE(english) AND SUBJAREA(COMP)
+
+Q3:
+TITLE-ABS(("knowledge graph" OR "knowledge graphs" OR "linked data" OR "wikidata" OR "dbpedia" OR "knowledge base" OR "RDF" OR "ontology" OR "ontologies")) AND TITLE-ABS(("taxonomic errors" OR "subclass cycles" OR "anti-patterns" OR "ontology pitfalls" OR "disjointness axioms" OR "ontology debugging" OR "inconsistent ontologies" OR "taxonomic hierarchies")) AND PUBYEAR > 2015 AND PUBYEAR < 2027 AND LANGUAGE(english) AND SUBJAREA(COMP)
+

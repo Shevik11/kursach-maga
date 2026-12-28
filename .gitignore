@@ -31,3 +31,9 @@ literature/**/*.pdf
 Thumbs.db
 desktop.ini
 ~$*
+
+# Сирі результати пошуку: анотації та експорт Scopus не публікуємо
+literature/raw/
+
+# Сирі таблиці Wikidata і DBpedia: відтворюються через src/collect_raw.py
+data/raw/

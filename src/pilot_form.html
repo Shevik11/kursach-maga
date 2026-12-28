@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Розмітка триплів</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f6f4;--card:#fff;--ink:#1d2320;--soft:#5b655f;--line:#d5dad6;--accent:#1f6f54;--on:#fff;--mark:#e6f0eb}
+@media (prefers-color-scheme:dark){:root{--bg:#151917;--card:#1e2421;--ink:#e6ebe8;--soft:#a0aca5;--line:#364039;--accent:#7cc7a8;--on:#10201a;--mark:#24362e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+header{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);z-index:1}
+header>div,main{max-width:1320px;margin:auto;padding:12px 20px}
+header>div{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+h1{font-size:17px;margin:0;flex:1 1 220px}
+h2{font-size:18px;margin:0 0 8px}
+h3{font-size:14px;margin:0 0 6px;color:var(--soft);font-weight:600}
+button,.file{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 14px;cursor:pointer}
+button:hover,.file:hover{border-color:var(--accent)}
+button:focus-visible,a:focus-visible,#note:focus-visible,input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.main{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:600}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+progress{width:100%;height:6px;display:block;accent-color:var(--accent)}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:0 0 14px}
+.triple{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.triple>div{min-width:0;overflow-wrap:anywhere}
+.name{font-size:20px;font-weight:600;line-height:1.3}
+.soft{color:var(--soft);font-size:14px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.facts>div{min-width:0;overflow-wrap:anywhere}
+dl{margin:0;display:grid;grid-template-columns:minmax(110px,36%) 1fr;gap:3px 12px;font-size:14px}
+dt{color:var(--soft)}dd{margin:0}
+.q{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.q p{margin:2px 0 0;grid-column:1/-1}
+.q button{padding:4px 11px;white-space:nowrap}
+.q.on{background:var(--mark);margin:0 -8px;padding:7px 8px;border-radius:6px}
+.norm{width:100%;margin:10px 0}
+#ai p{margin:4px 0 10px}
+#ai .main{width:100%}
+button.pick{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.result{min-height:26px;margin:8px 0 0}
+#note{font:inherit;color:inherit;background:var(--bg);width:100%;border:1px solid var(--line);border-radius:6px;padding:7px 9px}
+a{color:var(--accent)}
+kbd{font:13px Consolas,monospace;border:1px solid currentColor;border-radius:4px;padding:0 5px;opacity:.75}
+#guide{max-width:820px}
+#guide li{margin:5px 0}
+#guide table{border-collapse:collapse;width:100%;font-size:15px}
+#guide td,#guide th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+#work:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:14px;align-items:start}
+#panel{position:sticky;top:78px;max-height:calc(100vh - 90px);overflow-y:auto}
+@media(max-width:980px){#work:not([hidden]){grid-template-columns:minmax(0,1fr)}#panel{position:static;max-height:none}}
+@media(max-width:760px){.triple,.facts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div>
+<h1 id="title"></h1>
+<button type="button" id="toggle">Інструкція</button>
+<button type="button" id="save">Завантажити CSV</button>
+<label class="file"><input type="file" id="load" accept=".csv"><span>Відновити з CSV</span></label>
+</div>
+<progress id="bar" max="100" value="0" aria-label="Розмічено"></progress>
+</header>
+
+<main id="guide" hidden>
+<section>
+<h2>Як працювати</h2>
+<ol>
+<li>Прочитайте цю сторінку повністю, це займе близько 10 хвилин.</li>
+<li class="plain">Розмічайте самостійно, без ШІ. Не обговорюйте приклади з іншим анотатором, доки обоє не закінчите.</li>
+<li class="check">ШІ вже запропонував мітку й причину до кожної картки. Він помиляється, тож спершу прочитайте твердження й вирішіть самі, а потім дивіться на пропозицію.</li>
+<li class="check">Згодні – <kbd>Enter</kbd>. Не згодні – натисніть номер першого запитання, яке підходить, або <kbd>0</kbd>, якщо все нормально, потім <kbd>Enter</kbd>. Картки, у яких ШІ не певен, стоять на початку.</li>
+<li>Ідіть запитаннями згори вниз і натисніть «Так» біля першого, яке підходить. Попередні форма сама позначить як «ні».</li>
+<li>Якщо не підходить жодне, натисніть «Усе ні: норма». Якщо на запитанні ви застрягли й перевірити неможливо, натисніть «?» біля нього. Кнопка «Пояснення» показує підказку до кожного запитання.</li>
+<li>Якщо сумніваєтеся, напишіть чому в примітці: саме ці примітки допоможуть уточнити правила.</li>
+<li>Відповіді зберігаються в цьому браузері. Після кожного підходу натискайте «Завантажити CSV», щоб мати копію.</li>
+<li>Наприкінці передайте файл <b id="fname"></b>.</li>
+</ol>
+<p class="plain">Клавіші: <kbd>1</kbd>–<kbd>7</kbd> «так» на запитання з цим номером, <kbd>0</kbd> норма, <kbd>Enter</kbd> наступний трипл. Тобто на трипл вистачає двох натискань.</p>
+</section>
+<section>
+<h2>Що ми шукаємо</h2>
+<p><b>Семантична аномалія</b> – твердження, записане синтаксично правильно, але за змістом несумісне зі схемою, з іншими твердженнями графа або із загальними знаннями.</p>
+<p><b>Не є аномалією:</b> хибний, але правдоподібний факт; пропущений факт; інший формат запису за правильного змісту.</p>
+<p>Серед триплів багато звичайних і правильних. Не намагайтеся знайти помилку в кожному.</p>
+</section>
+<section>
+<h2>П'ять класів</h2>
+<div class="scroll"><table>
+<tr><th>Клас</th><th>Ознака</th><th>Приклад</th><th>Схожий, але не належить</th></tr>
+<tr><td>Ієрархії</td><td>Зв'язки «підклас» або «частина від» утворюють коло</td><td>Discord – підклас rich presence, а rich presence – підклас Discord</td><td>«Клас» є екземпляром «метакласу», а «метаклас» – підкласом «класу»</td></tr>
+<tr><td>Типи</td><td>Хибне саме твердження про тип, або замість сутності стоїть число</td><td>Гра Gox є людиною; мова програмування – 6502</td><td>Рік 2012 записано числом, а не датою</td></tr>
+<tr><td>domain/range</td><td>Типи правильні, але суб'єкт чи об'єкт не підходить цій властивості</td><td>Програму написано мовою «острів Java»</td><td>Reddit написано на React: обмеження дозволяє бібліотеки</td></tr>
+<tr><td>Неправдоподібні</td><td>Типи правильні, але значення неймовірне саме по собі</td><td>Гру випущено 201 року; розмір файлу від'ємний</td><td>Алгоритм описано 1887 року: це могло статися до появи комп'ютерів</td></tr>
+<tr><td>Суперечності</td><td>Два твердження окремо можливі, але разом – ні</td><td>GlassFish основано на Oracle GlassFish Server, і навпаки</td><td>Два пакети залежать один від одного</td></tr>
+</table></div>
+</section>
+<section>
+<h2>Правила для спірних випадків</h2>
+<ol>
+<li><b>Правила властивості не вказано.</b> Очікуваний тип визначайте за назвою й описом властивості.</li>
+<li><b>Місце чи установа?</b> Програму розробило місто – порушення domain/range. Програму розробила лабораторія, а в графі записано лише її будівлю – факт правильний, це недолік схеми.</li>
+<li><b>Програма й компанія в одній сутності.</b> Це норма, у примітку напишіть «злиття сутностей».</li>
+<li><b>«Є екземпляром X» і «підклас X» водночас.</b> Це не коло. Якщо сутність – конкретна програма, твердження «підклас» хибне: клас «типи».</li>
+<li><b>Кілька дат випуску</b> самі по собі не суперечать одна одній: платформи й версії різні.</li>
+<li><b>Програма старша за мову, якою написана.</b> Норма: її могли переписати.</li>
+<li><b>Трипл у колі</b> завжди «ієрархії», навіть якщо він також суперечить іншому.</li>
+<li><b>Перевірка фактів.</b> На зовнішній пошук витрачайте не більше двох хвилин. Не знайшли відповіді – «не знаю».</li>
+<li><b>СКБД і база даних.</b> СКБД – це програма, а база даних – самі дані. Програму записано як екземпляр бази даних – клас «типи».</li>
+<li><b>Дві дати створення.</b> Різні роки створення однієї сутності – «суперечності». Якщо дати явно означають запуск у різних регіонах – норма. Кілька дат <i>випуску</i> – теж норма.</li>
+<li><b>Пристрій, компанія або програма на місці операційної системи чи розробника.</b> Клас domain/range, навіть якщо програма справді працює на цьому пристрої. Якщо з опису видно, що об'єкт потрібного виду, а лише в типах цього бракує, – «правило порушено, але факт правильний».</li>
+<li><b>Твердження немає на сторінці графа.</b> Це нічого не означає: граф міг змінитися. Оцінюйте зміст.</li>
+</ol>
+</section>
+<p><button type="button" class="main" id="start">До розмітки</button></p>
+</main>
+
+<main id="work">
+<div>
+<section>
+<div class="triple" id="triple"></div>
+</section>
+<section><div class="facts" id="facts"></div></section>
+</div>
+<div id="panel">
+<section>
+<div class="row">
+<button type="button" id="prev">← Попередній</button>
+<button type="button" id="next">Далі <kbd>Enter</kbd></button>
+<button type="button" id="gap">Без мітки</button>
+</div>
+<div class="result" id="result" aria-live="polite"></div>
+<span class="soft" id="where"></span>
+</section>
+<section id="ai" hidden></section>
+<section>
+<div class="row"><h3 style="flex:1;margin:0">Перше, що підходить</h3><button type="button" id="hints" aria-pressed="false">Пояснення</button></div>
+<div id="questions"></div>
+<label for="note" class="soft">Примітка: сумніви або інші ознаки</label>
+<input type="text" id="note" autocomplete="off">
+</section>
+</div>
+</main>
+
+<script>
+const DATA=/*DATA*/null;
+const TEXT={
+q1_cycle:["Зв'язки утворюють хибне коло?","Дивіться рядок «Перевірка кола». Стосується лише зв'язків «підклас», «частина від» та «екземпляр». В інших випадках – «ні»."],
+q2_wrong_type:["Хибний тип, або число замість сутності?","«Так», якщо властивість задає тип і цей тип неправильний, або якщо на місці мови, розробника чи системи стоїть голе число."],
+q3_schema_flaw:["Правило порушено, але факт правильний?","«Так», якщо проблема лише в надто вузькому правилі або неповному типі, а зміст твердження правильний. Якщо правило не порушено – «ні»."],
+q4_misfit:["Суб'єкт чи об'єкт не підходить властивості?","Порівняйте типи суб'єкта й об'єкта з очікуваними. Якщо правил немає, судіть за змістом властивості."],
+q5_absurd:["Значення неймовірне саме по собі?","Дата, розмір чи зв'язок, у які неможливо повірити без жодних інших тверджень."],
+q6_conflict:["Суперечить іншому твердженню?","Порівняйте з іншими твердженнями про суб'єкт та об'єкт."],
+q7_false:["Джерело спростовує факт?","Перевірте на сторінці сутності, офіційному сайті чи у Вікіпедії. Не більше двох хвилин."]};
+const ANSWERS=["так","ні","?"];
+const ITEMS=DATA.items,TREE=DATA.tree,FILE=DATA.file||`annotator_${DATA.annotator}.csv`,KEY=DATA.key||`kursach-pilot-${DATA.annotator}`,CHECK=!!DATA.check;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let state={},at=0,hints=false;
+try{state=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+
+const row=id=>state[id]||(state[id]={a:{},note:"",time:""});
+function label(id){
+  const a=(state[id]||{a:{}}).a;
+  for(const [q,name] of TREE){if(!a[q])return"";if(a[q]=="?")return"недостатньо даних";if(a[q]=="так")return name}
+  return"норма";
+}
+const total=()=>ITEMS.filter(x=>label(x.id)).length;
+function store(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){$("where").textContent="Браузер не зберігає відповіді: частіше завантажуйте CSV"}}
+
+function side(title,x){
+  return `<div><h3>${title}</h3><div class="name">${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.label)}</a>`:esc(x.label)}</div>
+  ${x.desc?`<div>${esc(x.desc)}</div>`:""}<div class="soft">Типи: ${x.types?esc(x.types):"не вказано"}</div></div>`;
+}
+const list=(title,facts)=>`<div><h3>${title}</h3>${facts.length?`<dl>${facts.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`:'<div class="soft">Немає</div>'}</div>`;
+
+function draw(){
+  const x=ITEMS[at],p=x.property,r=state[x.id]||{a:{},note:""};
+  $("triple").innerHTML=side("Суб'єкт",x.subject)+
+    `<div><h3>Властивість</h3><div class="name">${esc(p.uk||p.label)}</div>${p.uk?`<div class="soft">${esc(p.label)}</div>`:""}${p.desc?`<div>${esc(p.desc)}</div>`:""}
+    <div class="soft">Очікуваний суб'єкт: ${p.subject?esc(p.subject):"не оголошено"}</div><div class="soft">Очікуваний об'єкт: ${p.object?esc(p.object):"не оголошено"}</div></div>`+
+    side("Об'єкт",x.object);
+  $("facts").innerHTML=list("Інші твердження про суб'єкт",x.subject.facts)+list("Твердження про об'єкт",x.object.facts)+
+    (x.loop===null?"":`<div style="grid-column:1/-1"><h3>Перевірка кола</h3>${x.loop?`Шлях від об'єкта назад до суб'єкта: ${esc(x.loop)}`:"Шляху від об'єкта назад до суб'єкта не знайдено"}</div>`);
+  $("questions").innerHTML=TREE.map(([q,name],i)=>{
+    const v=r.a[q],on=v=="так"||v=="?";
+    return `<div class="q${on?" on":""}"><span>${i+1}. ${TEXT[q][0]}</span>
+    <button type="button" data-i="${i}" data-v="так" aria-pressed="${v=="так"}" class="${v=="так"?"pick":""}">Так <kbd>${i+1}</kbd></button>
+    <button type="button" data-i="${i}" data-v="?" aria-pressed="${v=="?"}" class="${v=="?"?"pick":""}" title="Не знаю" aria-label="Не знаю">?</button>
+    ${hints?`<p class="soft">${TEXT[q][1]}</p>`:""}</div>`}).join("")+
+    `<button type="button" class="norm${label(x.id)=="норма"?" pick":""}" data-i="${TREE.length}">Усе «ні»: норма <kbd>0</kbd></button>`;
+  const mark=label(x.id);
+  if(CHECK){
+    const same=mark&&mark==x.ai.label;
+    $("ai").innerHTML=`<h3>ШІ пропонує${x.ai.sure?"":", але не певен"}</h3><b>${esc(x.ai.label)}</b><p class="soft">${esc(x.ai.reason)}</p>
+    <button type="button" class="${mark?"":"main"}" id="agree">${same?"Ви погодилися":mark?"Повернути мітку ШІ":"Погоджуюся <kbd>Enter</kbd>"}</button>`;
+    $("agree").disabled=!!same;
+  }
+  $("result").innerHTML=mark?`Мітка: <b>${esc(mark)}</b>`:"Мітки ще немає";
+  $("note").value=r.note||"";
+  $("prev").disabled=at==0;$("next").disabled=at==ITEMS.length-1;
+  $("next").className=mark?"main":"";
+  const n=total();
+  $("title").textContent=`${DATA.title||`Пілотна розмітка, анотатор ${DATA.annotator}`}: ${n} з ${ITEMS.length}`;
+  $("bar").max=ITEMS.length;$("bar").value=n;
+  $("where").textContent=`Трипл ${at+1} з ${ITEMS.length} (${x.id}, ${x.kg})${n==ITEMS.length?". Усе розмічено, завантажте CSV":""}`;
+}
+function answer(i,v){
+  const r=row(ITEMS[at].id);r.a={};
+  TREE.forEach(([q],j)=>{if(j<i)r.a[q]="ні";else if(j==i)r.a[q]=v});
+  r.time=new Date().toISOString();store();draw();
+}
+function agree(){const [i,v]=ITEMS[at].ai.answer;answer(i,v)}
+function go(i){document.activeElement.blur();at=Math.max(0,Math.min(ITEMS.length-1,i));draw();scrollTo(0,0)}
+function gap(){const i=ITEMS.findIndex(x=>!label(x.id));go(i<0?at:i)}
+function show(guide){document.activeElement.blur();$("guide").hidden=!guide;$("work").hidden=guide;$("toggle").textContent=guide?"До розмітки":"Інструкція";scrollTo(0,0)}
+
+$("questions").addEventListener("click",e=>{const b=e.target.closest("button");if(b)answer(+b.dataset.i,b.dataset.v)});
+$("note").addEventListener("input",e=>{row(ITEMS[at].id).note=e.target.value;store()});
+$("prev").onclick=()=>go(at-1);$("next").onclick=()=>go(at+1);$("gap").onclick=gap;
+$("hints").onclick=()=>{hints=!hints;$("hints").setAttribute("aria-pressed",hints);$("hints").className=hints?"pick":"";$("hints").blur();draw()};
+$("toggle").onclick=()=>show($("guide").hidden);$("start").onclick=()=>{show(false);gap()};
+document.addEventListener("keydown",e=>{
+  if($("work").hidden||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
+  const typing=e.target.id=="note";
+  if(e.key=="Enter"&&(typing||!/^(BUTTON|A|INPUT)$/.test(e.target.tagName))){
+    if(CHECK&&!label(ITEMS[at].id)){e.preventDefault();agree();go(at+1)}
+    else if(label(ITEMS[at].id)){e.preventDefault();go(at+1)}
+  }else if(!typing&&/^[0-9]$/.test(e.key)&&+e.key<=TREE.length){e.preventDefault();answer(e.key=="0"?TREE.length:+e.key-1,"так")}
+});
+
+const HEAD=["id",...TREE.map(t=>t[0]),"label","note","answered_at",...(CHECK?["ai_label"]:[])];
+function toCSV(){
+  const cell=v=>/[",\r\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v;
+  return "\ufeff"+[HEAD,...ITEMS.map(x=>{const r=state[x.id]||{a:{},note:"",time:""};
+    return[x.id,...TREE.map(([q])=>r.a[q]||""),label(x.id),r.note||"",r.time||"",...(CHECK?[x.ai.label]:[])]})].map(r=>r.map(cell).join(",")).join("\r\n")+"\r\n";
+}
+function fromCSV(text){
+  const rows=[[""]];let quoted=false;text=text.replace(/^\ufeff/,"");
+  for(let i=0;i<text.length;i++){
+    const c=text[i],r=rows[rows.length-1];
+    if(quoted){if(c=='"'){if(text[i+1]=='"'){r[r.length-1]+='"';i++}else quoted=false}else r[r.length-1]+=c}
+    else if(c=='"')quoted=true;else if(c==",")r.push("");else if(c=="\n")rows.push([""]);else if(c!="\r")r[r.length-1]+=c;
+  }
+  const head=rows.shift();
+  if(HEAD.some(h=>!head.includes(h)))throw Error("це не файл цієї розмітки");
+  const ids=new Set(ITEMS.map(x=>x.id)),result={};
+  for(const r of rows){const o=Object.fromEntries(head.map((h,i)=>[h,r[i]||""]));if(!ids.has(o.id))continue;
+    result[o.id]={a:Object.fromEntries(TREE.map(([q])=>[q,o[q]]).filter(p=>ANSWERS.includes(p[1]))),note:o.note,time:o.answered_at}}
+  return result;
+}
+$("save").onclick=()=>{
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([toCSV()],{type:"text/csv"}));a.download=FILE;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$("load").onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{const s=fromCSV(await f.text());if(!total()||confirm("Замінити поточні відповіді відповідями з файлу?")){state=s;store();gap()}}
+  catch(err){alert("Не вдалося прочитати файл: "+err.message)}
+  e.target.value="";
+};
+$("fname").textContent=FILE;
+document.querySelectorAll(CHECK?".plain":".check").forEach(x=>x.remove());
+$("ai").hidden=!CHECK;$("ai").onclick=e=>{if(e.target.closest("#agree"))agree()};
+draw();show(!total());if(total())gap();
+</script>
+</body>
+</html>

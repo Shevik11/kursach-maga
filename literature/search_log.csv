@@ -1,0 +1,10 @@
+source,query,records,date
+arxiv,Q1,74,2026-12-26
+arxiv,Q2,55,2026-12-26
+arxiv,Q3,15,2026-12-26
+openalex,Q1,506,2026-12-26
+openalex,Q2,204,2026-12-26
+openalex,Q3,198,2026-12-26
+semanticscholar,Q1,505,2026-12-26
+semanticscholar,Q2,"ПОМИЛКА HTTP 429 b'{""message"": ""Too Many Requests. Please wait and try again or apply for a key for'",2026-12-26
+semanticscholar,Q3,188,2026-12-26

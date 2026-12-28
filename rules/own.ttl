@@ -1,0 +1,135 @@
+# Власні правила кроку 8. Складено за таксономією (версія 1.3) і прикладами data/split/tune.csv.
+# Офіційні правила сюди не входять: їх створює src/shacl_rules.py зі схеми графів.
+#
+# Кожен трипл набору – вузол ex:Case, а також ex:Case_<властивість>:
+#   ex:subject, ex:object, ex:property   сам трипл
+#   ex:sClass, ex:oClass                 типи суб'єкта й об'єкта разом з усіма надкласами
+#   ex:sType, ex:oType                   лише прямі типи
+#   ex:sSub, ex:oSub                     сама сутність як клас і її надкласи
+#   ex:year, ex:number                   рік або число, якщо об'єкт є літералом
+#   ex:objectDesc                        короткий опис об'єкта
+# Решта тверджень про сутності записана як f:P571, f:releaseDate тощо.
+@prefix ex: <http://ex.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:prefixes sh:declare
+    [ sh:prefix "ex" ; sh:namespace "http://ex.org/"^^xsd:anyURI ] ,
+    [ sh:prefix "f" ; sh:namespace "http://ex.org/fact/"^^xsd:anyURI ] ,
+    [ sh:prefix "wd" ; sh:namespace "http://www.wikidata.org/entity/"^^xsd:anyURI ] ,
+    [ sh:prefix "dbo" ; sh:namespace "http://dbpedia.org/ontology/"^^xsd:anyURI ] .
+
+# ---------- ієрархії ----------
+
+ex:LoopShape a sh:NodeShape ; sh:targetClass ex:Case_P279 , ex:Case_P361 ; ex:label "ієрархії" ;
+    sh:sparql [ sh:prefixes ex:prefixes ; sh:message "коло з «підклас» і «частина від», до трьох кроків назад" ; sh:select """
+        SELECT $this WHERE {
+          $this ex:subject ?s ; ex:object ?o .
+          { ?o (f:P279|f:P361)/((f:P279|f:P361)?)/((f:P279|f:P361)?) ?s } UNION { $this ex:object ?s }
+        }""" ] .
+
+# ---------- типи ----------
+
+ex:TypeAndSubclassShape a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "типи" ;
+    sh:sparql [ sh:prefixes ex:prefixes ; sh:message "програма є водночас екземпляром і підкласом того самого класу (правило 4)" ; sh:select """
+        SELECT $this WHERE {
+          $this ex:object ?o ; ex:sType ?o ; ex:sClass wd:Q7397 .
+        }""" ] .
+
+ex:NotSoftwareShape a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "типи" ;
+    sh:sparql [ sh:prefixes ex:prefixes ; sh:message "програмі чи мові приписано клас людей, місць, живих істот або творів мистецтва" ; sh:select """
+        SELECT $this WHERE {
+          $this ex:oSub ?wrong ; ex:sClass ?right .
+          FILTER(?right IN (wd:Q7397, wd:Q9143) && ?wrong IN (wd:Q5, wd:Q2221906, wd:Q16521, wd:Q838948))
+        }""" ] .
+
+ex:DatabaseShape a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "типи" ;
+    sh:sparql [ sh:prefixes ex:prefixes ; sh:message "СКБД записано як базу даних (правило 9)" ; sh:select """
+        SELECT $this WHERE { $this ex:object wd:Q8513 ; ex:sClass wd:Q7397 . }""" ] .
+
+ex:ParadigmShape a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "типи" ;
+    sh:sparql [ sh:prefixes ex:prefixes ; sh:message "мову записано як парадигму програмування" ; sh:select """
+        SELECT $this WHERE { $this ex:sClass wd:Q9143 ; ex:oSub wd:Q188267 . }""" ] .
+
+ex:NumberShape a sh:NodeShape ; sh:targetClass ex:Case_dbp_developer , ex:Case_dbp_license , ex:Case_dbp_operatingSystem , ex:Case_dbp_programmingLanguage ; ex:label "типи" ;
+    sh:sparql [ sh:prefixes ex:prefixes ; sh:message "число замість розробника, ліцензії, системи чи мови" ; sh:select """
+        SELECT $this WHERE {
+          $this ex:number ?n .
+        }""" ] .
+
+# ---------- domain/range ----------
+
+ex:DbpediaObjectShape a sh:NodeShape ; sh:targetClass ex:Case_dbo_operatingSystem , ex:Case_dbo_programmingLanguage , ex:Case_dbo_developer , ex:Case_dbo_author ; ex:label "domain/range" ;
+    sh:sparql [ sh:prefixes ex:prefixes ; sh:message "об'єкт не того виду: range за змістом властивості (правила 1 і 11)" ; sh:select """
+        SELECT $this WHERE {
+          $this ex:property ?p ; ex:oType ?any .
+          FILTER((?p = "dbo:operatingSystem" && NOT EXISTS { $this ex:oClass dbo:Software })
+              || (?p = "dbo:programmingLanguage" && NOT EXISTS { $this ex:oClass ?l . FILTER(?l IN (dbo:Language, dbo:Software)) })
+              || (?p IN ("dbo:developer", "dbo:author") && NOT EXISTS { $this ex:oClass ?a . FILTER(?a IN (dbo:Agent, dbo:Person)) }))
+        }""" ] .
+
+ex:LicenseShape a sh:NodeShape ; sh:targetClass ex:Case_dbo_license ; ex:label "domain/range" ;
+    sh:sparql [ sh:prefixes ex:prefixes ; sh:message "програма, місце чи особа замість ліцензії" ; sh:select """
+        SELECT $this WHERE {
+          $this ex:oClass ?wrong . FILTER(?wrong IN (dbo:Software, dbo:Place, dbo:Agent))
+        }""" ] .
+
+# ---------- неправдоподібні ----------
+
+ex:YearShape a sh:NodeShape ; sh:targetClass ex:Case_P571 , ex:Case_P576 , ex:Case_P577 , ex:Case_dbo_releaseDate , ex:Case_dbo_latestReleaseDate ; ex:label "неправдоподібні" ;
+    sh:sparql [ sh:prefixes ex:prefixes ; sh:message "рік неможливий: до 1000, після 2027 або програма до 1940" ; sh:select """
+        SELECT $this WHERE {
+          $this ex:year ?y .
+          # Алгоритми й шифри бувають старші за комп'ютери
+          FILTER(?y < 1000 || ?y > 2027 || (?y < 1940 && EXISTS { $this ex:sClass ?c . FILTER(?c IN (wd:Q7397, dbo:Software)) }
+                                                      && NOT EXISTS { $this ex:sClass wd:Q8366 }))
+        }""" ] .
+
+ex:SizeShape a sh:NodeShape ; sh:targetClass ex:Case_dbo_fileSize ; ex:label "неправдоподібні" ;
+    sh:sparql [ sh:prefixes ex:prefixes ; sh:message "розмір файлу від'ємний, нульовий або понад 1 ТБ" ; sh:select """
+        SELECT $this WHERE {
+          $this ex:number ?n . FILTER(?n <= 0 || ?n > 1000000000000)
+        }""" ] .
+
+ex:AncientShape a sh:NodeShape ; sh:targetClass ex:Case_P178 , ex:Case_P170 , ex:Case_P287 , ex:Case_dbo_developer , ex:Case_dbo_author ; ex:label "неправдоподібні" ;
+    sh:sparql [ sh:prefixes ex:prefixes ; sh:message "розробник жив до появи програм" ; sh:select """
+        SELECT $this WHERE {
+          $this ex:object ?o ; ex:objectDesc ?desc . OPTIONAL { ?o f:deathYear ?y }
+          FILTER(?y < 1940 || REGEX(?desc, "(^| )BCE?( |[)]|$)"))  # дат до н. е. DBpedia часто не має, але вони є в описі
+        }""" ] .
+
+# ---------- суперечності ----------
+
+ex:TwoInceptionsShape a sh:NodeShape ; sh:targetClass ex:Case_P571 ; ex:label "суперечності" ;
+    sh:sparql [ sh:prefixes ex:prefixes ; sh:message "дві дати створення з різними роками (правило 10)" ; sh:select """
+        SELECT $this WHERE {
+          $this ex:subject ?s ; ex:object ?date . ?s f:P571 ?other ; f:inceptions ?dates .
+          FILTER(SUBSTR(?other, 1, 4) != SUBSTR(STR(?date), 1, 4))
+          FILTER(?dates < 4)  # більше дат мають запуски в різних регіонах
+        }""" ] .
+
+ex:DateOrderShape a sh:NodeShape ; sh:targetClass ex:Case_P571 , ex:Case_P576 , ex:Case_P577 , ex:Case_dbo_releaseDate , ex:Case_dbo_latestReleaseDate ; ex:label "суперечності" ;
+    sh:sparql [ sh:prefixes ex:prefixes ; sh:message "кінець раніше за початок" ; sh:select """
+        SELECT $this WHERE {
+          $this ex:property ?p ; ex:subject ?s ; ex:object ?date .
+          ?s ?first ?start .
+          FILTER((?p = "P577" && ?first = f:P571) || (?p = "P576" && ?first IN (f:P571, f:P577))
+              || (?p = "dbo:latestReleaseDate" && ?first = f:releaseDate))
+          FILTER NOT EXISTS { ?s ?first ?earlier . FILTER(?earlier < ?start) }
+          BIND(IF(STRLEN(?date) < STRLEN(?start), STRLEN(?date), STRLEN(?start)) AS ?n)
+          FILTER(SUBSTR(STR(?date), 1, ?n) < SUBSTR(?start, 1, ?n))
+        }""" ] ;
+    sh:sparql [ sh:prefixes ex:prefixes ; sh:message "початок пізніше за кінець" ; sh:select """
+        SELECT $this WHERE {
+          $this ex:property ?p ; ex:subject ?s ; ex:object ?date .
+          ?s ?last ?end .
+          FILTER((?p = "P571" && ?last IN (f:P577, f:P576)) || (?p = "P577" && ?last = f:P576)
+              || (?p = "dbo:releaseDate" && ?last = f:latestReleaseDate))
+          FILTER NOT EXISTS { ?s ?last ?later . FILTER(?later > ?end) }
+          BIND(IF(STRLEN(?date) < STRLEN(?end), STRLEN(?date), STRLEN(?end)) AS ?n)
+          FILTER(SUBSTR(STR(?date), 1, ?n) > SUBSTR(?end, 1, ?n))
+        }""" ] .
+
+ex:MutualOriginShape a sh:NodeShape ; sh:targetClass ex:Case_P144 ; ex:label "суперечності" ;
+    sh:sparql [ sh:prefixes ex:prefixes ; sh:message "дві програми ґрунтуються одна на одній" ; sh:select """
+        SELECT $this WHERE { $this ex:subject ?s ; ex:object ?o . ?o f:P144 ?s . }""" ] .

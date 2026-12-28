@@ -1,0 +1,2747 @@
+@prefix ex: <http://ex.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix dbo: <http://dbpedia.org/ontology/> .
+
+
+# Файл створює src/shacl_rules.py зі схеми графів, вручну не змінювати.
+
+ex:Official1 a sh:NodeShape ; sh:targetClass ex:Case_P1072 ; ex:label "domain/range" ;
+    sh:message "P1072: тип суб'єкта не дозволено" ;
+    sh:or ( [ sh:path ex:sClass ; sh:qualifiedValueShape [ sh:in ( wd:Q7397 wd:Q20826013 wd:Q82753 wd:Q128093 wd:Q9143 wd:Q1044749 wd:Q17155032 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official2 a sh:NodeShape ; sh:targetClass ex:Case_P1072 ; ex:label "domain/range" ;
+    sh:message "P1072: тип значення не дозволено" ;
+    sh:or ( [ sh:path ex:oClass ; sh:qualifiedValueShape [ sh:in ( wd:Q235557 wd:Q26085352 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official3 a sh:NodeShape ; sh:targetClass ex:Case_P1204 ; ex:label "domain/range" ;
+    sh:message "P1204: тип суб'єкта не дозволено" ;
+    sh:or ( [ sh:path ex:sClass ; sh:qualifiedValueShape [ sh:in ( wd:Q4663903 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official4 a sh:NodeShape ; sh:targetClass ex:Case_P1204 ; ex:label "суперечності" ;
+    sh:message "P1204: має бути одне значення" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:subject ?s ; ex:object ?o . ?s f:P1204 ?other . FILTER(STR(?other) != STR(?o)) }""" ] .
+
+ex:Official5 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: тип суб'єкта не дозволено" ;
+    sh:or ( [ sh:path ex:sAny ; sh:qualifiedValueShape [ sh:in ( wd:Q386724 wd:Q17489659 wd:Q11424 wd:Q15416 wd:Q378427 wd:Q5 wd:Q215380 wd:Q18127 wd:Q2088357 wd:Q1141470 wd:Q10648343 wd:Q476300 wd:Q15116915 wd:Q1047299 wd:Q5519943 wd:Q742421 wd:Q16686448 wd:Q11410 wd:Q16334295 wd:Q28640 wd:Q12737077 wd:Q24634210 wd:Q7725634 wd:Q483394 wd:Q868557 wd:Q1364556 wd:Q571 wd:Q1631107 wd:Q55594385 wd:Q4801521 wd:Q1991869 wd:Q223393 wd:Q110912290 wd:Q589183 wd:Q6806507 wd:Q10688145 wd:Q634509 wd:Q20203727 wd:Q861712 wd:Q667276 wd:Q2936887 wd:Q7523718 wd:Q47433 wd:Q41207 wd:Q855973 wd:Q124301146 wd:Q47461344 wd:Q1391417 wd:Q97498056 wd:Q2085381 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official6 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: тип значення не дозволено" ;
+    sh:or ( [ sh:path ex:oAny ; sh:qualifiedValueShape [ sh:in ( wd:Q483394 wd:Q11921029 wd:Q1406161 wd:Q1792644 wd:Q17155032 wd:Q17955 wd:Q3030248 wd:Q53001749 wd:Q862597 wd:Q223393 wd:Q188451 wd:Q1991869 wd:Q6806507 wd:Q4263830 wd:Q107356781 wd:Q317623 wd:Q56055944 wd:Q64138195 wd:Q108676140 wd:Q128093 wd:Q82753 wd:Q110562117 wd:Q10428845 wd:Q126125231 wd:Q1078597 wd:Q47433 wd:Q37930 wd:Q25679497 wd:Q109551565 wd:Q735 wd:Q104822033 wd:Q41207 wd:Q104624828 wd:Q116474095 wd:Q1047113 wd:Q33260112 wd:Q136565479 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official7 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q4167410 wd:Q4167836 wd:Q16521 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official8 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "неправдоподібні" ;
+    sh:message "P136: суб'єкт і значення не існували одночасно" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:subject ?s ; ex:object ?o . { ?o f:endYear ?e . ?s f:startYear ?b } UNION { ?s f:endYear ?e . ?o f:startYear ?b } FILTER(?e < ?b) }""" ] .
+
+ex:Official9 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q13406463 ) ] .
+
+ex:Official10 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q2642826 wd:Q947129 wd:Q37068 wd:Q42934 wd:Q808561 wd:Q2914470 wd:Q39427 wd:Q166713 wd:Q40415 wd:Q6865348 wd:Q38166 ) ] .
+
+ex:Official11 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q11425 wd:Q124026596 wd:Q110263445 wd:Q110955215 wd:Q54932319 ) ] .
+
+ex:Official12 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q503106 wd:Q242492 wd:Q478804 wd:Q231302 wd:Q237338 ) ] .
+
+ex:Official13 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q189201 wd:Q207841 wd:Q7366 ) ] .
+
+ex:Official14 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1193470 ) ] .
+
+ex:Official15 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q56572789 ) ] .
+
+ex:Official16 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q29652773 wd:Q100749465 wd:Q107022156 wd:Q1193470 wd:Q64547452 wd:Q5049564 wd:Q108197410 ) ] .
+
+ex:Official17 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1318295 wd:Q336144 ) ] .
+
+ex:Official18 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q867123 ) ] .
+
+ex:Official19 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q559618 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official20 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q91078098 ) ] .
+
+ex:Official21 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q2290276 ) ] .
+
+ex:Official22 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q509980 ) ] .
+
+ex:Official23 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q192851 ) ] .
+
+ex:Official24 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q24869 wd:Q29168811 wd:Q117717390 ) ] .
+
+ex:Official25 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q52162262 wd:Q52207310 wd:Q52207399 wd:Q28146524 wd:Q98526239 wd:Q131610623 wd:Q116790751 wd:Q131610620 ) ] .
+
+ex:Official26 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q4826866 ) ] .
+
+ex:Official27 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q49042 ) ] .
+
+ex:Official28 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q207378 ) ] .
+
+ex:Official29 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q25379 ) ] .
+
+ex:Official30 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q25379 ) ] .
+
+ex:Official31 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1028181 wd:Q1281618 wd:Q49757 wd:Q214917 ) ] .
+
+ex:Official32 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q49084 wd:Q8261 wd:Q25379 wd:Q3328821 wd:Q1279564 wd:Q133500522 wd:Q119318561 wd:Q5185279 wd:Q12106333 wd:Q16324495 ) ] .
+
+ex:Official33 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q87741364 ) ] .
+
+ex:Official34 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q653928 ) ] .
+
+ex:Official35 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q9406 ) ] .
+
+ex:Official36 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q46721 ) ] .
+
+ex:Official37 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q9410 ) ] .
+
+ex:Official38 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q45393 wd:Q1933595 ) ] .
+
+ex:Official39 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q349 ) ] .
+
+ex:Official40 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q45529 ) ] .
+
+ex:Official41 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q332102 ) ] .
+
+ex:Official42 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q83267 ) ] .
+
+ex:Official43 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q80837 ) ] .
+
+ex:Official44 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q842782 ) ] .
+
+ex:Official45 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q181508 wd:Q421 ) ] .
+
+ex:Official46 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q2090195 wd:Q123500423 ) ] .
+
+ex:Official47 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q9352089 wd:Q165950 ) ] .
+
+ex:Official48 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q125475226 ) ] .
+
+ex:Official49 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q696203 ) ] .
+
+ex:Official50 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q106542313 wd:Q291 ) ] .
+
+ex:Official51 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q3839081 ) ] .
+
+ex:Official52 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q5043 ) ] .
+
+ex:Official53 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q9174 ) ] .
+
+ex:Official54 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q2762504 wd:Q134602677 ) ] .
+
+ex:Official55 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q134740917 wd:Q134979598 wd:Q134979612 wd:Q134979624 wd:Q134997631 wd:Q135067486 wd:Q135070942 wd:Q135103841 wd:Q135422545 wd:Q135693891 wd:Q135693847 wd:Q135720876 wd:Q135720879 wd:Q135720886 wd:Q137324714 wd:Q126720803 wd:Q117743313 ) ] .
+
+ex:Official56 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q20540385 wd:Q213051 ) ] .
+
+ex:Official57 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q848991 ) ] .
+
+ex:Official58 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q7252 wd:Q34074720 ) ] .
+
+ex:Official59 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1436734 ) ] .
+
+ex:Official60 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q11639 ) ] .
+
+ex:Official61 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q309 wd:Q10916116 ) ] .
+
+ex:Official62 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1445650 ) ] .
+
+ex:Official63 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q11417 ) ] .
+
+ex:Official64 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q11190 ) ] .
+
+ex:Official65 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q7860 ) ] .
+
+ex:Official66 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q7163 ) ] .
+
+ex:Official67 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q40357 ) ] .
+
+ex:Official68 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q17884 wd:Q4612907 ) ] .
+
+ex:Official69 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q104969456 wd:Q2257941 wd:Q6636 ) ] .
+
+ex:Official70 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q6649 wd:Q9800899 ) ] .
+
+ex:Official71 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q43200 wd:Q12905217 ) ] .
+
+ex:Official72 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q301702 wd:Q136531171 ) ] .
+
+ex:Official73 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q25451320 wd:Q110416422 ) ] .
+
+ex:Official74 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q724351 wd:Q109501952 ) ] .
+
+ex:Official75 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q189125 wd:Q10701290 ) ] .
+
+ex:Official76 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q8473 wd:Q37726 ) ] .
+
+ex:Official77 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q4508 wd:Q155930 wd:Q165 ) ] .
+
+ex:Official78 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1356411 ) ] .
+
+ex:Official79 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q124946 ) ] .
+
+ex:Official80 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1229994 ) ] .
+
+ex:Official81 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1247195 ) ] .
+
+ex:Official82 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q3739215 ) ] .
+
+ex:Official83 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q599853 ) ] .
+
+ex:Official84 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q432 wd:Q47740 wd:Q483654 wd:Q9585 ) ] .
+
+ex:Official85 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q9268 wd:Q7325 ) ] .
+
+ex:Official86 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q180774 ) ] .
+
+ex:Official87 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1189047 ) ] .
+
+ex:Official88 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q891382 wd:Q104482419 ) ] .
+
+ex:Official89 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q169566 ) ] .
+
+ex:Official90 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q654810 ) ] .
+
+ex:Official91 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q274079 ) ] .
+
+ex:Official92 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q131436 wd:Q3244175 ) ] .
+
+ex:Official93 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q2736 ) ] .
+
+ex:Official94 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q80131 ) ] .
+
+ex:Official95 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q133215 wd:Q11416 ) ] .
+
+ex:Official96 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q3745430 ) ] .
+
+ex:Official97 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1257444 wd:Q117216668 wd:Q101716172 wd:Q352425 wd:Q1213562 ) ] .
+
+ex:Official98 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q128758 ) ] .
+
+ex:Official99 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q202866 wd:Q29168811 wd:Q117467246 ) ] .
+
+ex:Official100 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q3249257 wd:Q104830583 ) ] .
+
+ex:Official101 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q105809369 ) ] .
+
+ex:Official102 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q3002431 ) ] .
+
+ex:Official103 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q718 ) ] .
+
+ex:Official104 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q131375 ) ] .
+
+ex:Official105 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q12263 ) ] .
+
+ex:Official106 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q336 ) ] .
+
+ex:Official107 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q21201 ) ] .
+
+ex:Official108 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q5891 ) ] .
+
+ex:Official109 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q7867 ) ] .
+
+ex:Official110 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q9418 ) ] .
+
+ex:Official111 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q8134 ) ] .
+
+ex:Official112 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q112078206 ) ] .
+
+ex:Official113 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q131353969 ) ] .
+
+ex:Official114 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1640035 wd:Q125648166 ) ] .
+
+ex:Official115 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q39427 ) ] .
+
+ex:Official116 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q49148153 ) ] .
+
+ex:Official117 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q846224 ) ] .
+
+ex:Official118 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q139830163 wd:Q136466138 wd:Q136465905 wd:Q60791959 wd:Q5905225 wd:Q5769592 wd:Q5769589 wd:Q5769586 wd:Q5769583 wd:Q5769580 wd:Q5769572 wd:Q5620056 wd:Q5005883 wd:Q4971312 wd:Q3677211 wd:Q3677207 wd:Q2665147 wd:Q2584671 wd:Q23044991 wd:Q21001900 wd:Q19952560 wd:Q18331260 wd:Q13377551 wd:Q110269805 wd:Q110269801 wd:Q10674355 wd:Q105813043 ) ] .
+
+ex:Official119 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q223393 ) ] .
+
+ex:Official120 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q541947 ) ] .
+
+ex:Official121 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "domain/range" ;
+    sh:message "P136: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q92774440 ) ] .
+
+ex:Official122 a sh:NodeShape ; sh:targetClass ex:Case_P137 ; ex:label "domain/range" ;
+    sh:message "P137: тип значення не дозволено" ;
+    sh:or ( [ sh:path ex:oAny ; sh:qualifiedValueShape [ sh:in ( wd:Q43229 wd:Q14623646 wd:Q5 wd:Q16334295 wd:Q95074 wd:Q12737077 wd:Q170584 wd:Q215627 wd:Q56061 wd:Q15911314 wd:Q18325841 wd:Q390516 wd:Q39614 wd:Q6881511 wd:Q1248784 wd:Q155076 wd:Q15343039 wd:Q268592 wd:Q4830453 wd:Q35127 wd:Q327333 wd:Q19967801 wd:Q29933786 wd:Q106559804 ) ] ; sh:qualifiedMinCount 1 ] [ sh:path ex:subject ; sh:in ( wd:Q108047563 ) ] ) .
+
+ex:Official123 a sh:NodeShape ; sh:targetClass ex:Case_P137 ; ex:label "неправдоподібні" ;
+    sh:message "P137: суб'єкт і значення не існували одночасно" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:subject ?s ; ex:object ?o . { ?o f:endYear ?e . ?s f:startYear ?b } UNION { ?s f:endYear ?e . ?o f:startYear ?b } FILTER(?e < ?b) }""" ] .
+
+ex:Official124 a sh:NodeShape ; sh:targetClass ex:Case_P137 ; ex:label "domain/range" ;
+    sh:message "P137: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q864495 ) ] .
+
+ex:Official125 a sh:NodeShape ; sh:targetClass ex:Case_P137 ; ex:label "domain/range" ;
+    sh:message "P137: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q355 wd:Q866 wd:Q918 wd:Q209330 wd:Q48938223 ) ] .
+
+ex:Official126 a sh:NodeShape ; sh:targetClass ex:Case_P144 ; ex:label "domain/range" ;
+    sh:message "P144: тип суб'єкта не дозволено" ;
+    sh:or ( [ sh:path ex:sAny ; sh:qualifiedValueShape [ sh:in ( wd:Q386724 wd:Q34770 wd:Q8192 wd:Q65943 wd:Q16686448 wd:Q95107111 wd:Q3695082 wd:Q483394 wd:Q14897293 wd:Q10541491 wd:Q980357 wd:Q53996674 wd:Q2085518 wd:Q17489659 wd:Q215380 wd:Q98930503 wd:Q66661745 wd:Q16675435 wd:Q4116218 wd:Q151885 wd:Q13600188 wd:Q1799072 wd:Q1331793 wd:Q43229 wd:Q82799 wd:Q1298668 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official127 a sh:NodeShape ; sh:targetClass ex:Case_P144 ; ex:label "domain/range" ;
+    sh:message "P144: тип значення не дозволено" ;
+    sh:or ( [ sh:path ex:oAny ; sh:qualifiedValueShape [ sh:in ( wd:Q386724 wd:Q34770 wd:Q8192 wd:Q65943 wd:Q16686448 wd:Q95107111 wd:Q3695082 wd:Q24334685 wd:Q384748 wd:Q11410 wd:Q483394 wd:Q17737 wd:Q10541491 wd:Q13002315 wd:Q115537581 wd:Q980357 wd:Q31629 wd:Q53996674 wd:Q2085518 wd:Q17537576 wd:Q17489659 wd:Q95074 wd:Q5 wd:Q110227435 wd:Q47451145 wd:Q157811 wd:Q1445650 wd:Q729 wd:Q98119401 wd:Q151885 wd:Q82799 wd:Q1298668 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official128 a sh:NodeShape ; sh:targetClass ex:Case_P144 ; ex:label "domain/range" ;
+    sh:message "P144: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q26817508 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official129 a sh:NodeShape ; sh:targetClass ex:Case_P144 ; ex:label "domain/range" ;
+    sh:message "P144: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q193977 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official130 a sh:NodeShape ; sh:targetClass ex:Case_P144 ; ex:label "domain/range" ;
+    sh:message "P144: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q7302866 wd:Q55850593 wd:Q55850643 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official131 a sh:NodeShape ; sh:targetClass ex:Case_P144 ; ex:label "domain/range" ;
+    sh:message "P144: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q5 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official132 a sh:NodeShape ; sh:targetClass ex:Case_P144 ; ex:label "domain/range" ;
+    sh:message "P144: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q133176289 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official133 a sh:NodeShape ; sh:targetClass ex:Case_P1547 ; ex:label "domain/range" ;
+    sh:message "P1547: тип суб'єкта не дозволено" ;
+    sh:or ( [ sh:path ex:sClass ; sh:qualifiedValueShape [ sh:in ( wd:Q7397 wd:Q179550 wd:Q55566469 wd:Q20826013 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official134 a sh:NodeShape ; sh:targetClass ex:Case_P1547 ; ex:label "domain/range" ;
+    sh:message "P1547: тип значення не дозволено" ;
+    sh:or ( [ sh:path ex:oClass ; sh:qualifiedValueShape [ sh:in ( wd:Q7397 wd:Q20826013 wd:Q9143 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official135 a sh:NodeShape ; sh:targetClass ex:Case_P1547 ; ex:label "domain/range" ;
+    sh:message "P1547: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q7889 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official136 a sh:NodeShape ; sh:targetClass ex:Case_P155 ; ex:label "domain/range" ;
+    sh:message "P155: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q5 wd:Q4167410 wd:Q14204246 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official137 a sh:NodeShape ; sh:targetClass ex:Case_P155 ; ex:label "domain/range" ;
+    sh:message "P155: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q929804 wd:Q19269277 ) ] .
+
+ex:Official138 a sh:NodeShape ; sh:targetClass ex:Case_P159 ; ex:label "domain/range" ;
+    sh:message "P159: тип значення не дозволено" ;
+    sh:or ( [ sh:path ex:oClass ; sh:qualifiedValueShape [ sh:in ( wd:Q618123 wd:Q3895768 wd:Q42889 wd:Q15642541 wd:Q484652 wd:Q2221906 wd:Q811102 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official139 a sh:NodeShape ; sh:targetClass ex:Case_P159 ; ex:label "неправдоподібні" ;
+    sh:message "P159: суб'єкт і значення не існували одночасно" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:subject ?s ; ex:object ?o . { ?o f:endYear ?e . ?s f:startYear ?b } UNION { ?s f:endYear ?e . ?o f:startYear ?b } FILTER(?e < ?b) }""" ] .
+
+ex:Official140 a sh:NodeShape ; sh:targetClass ex:Case_P1661 ; ex:label "domain/range" ;
+    sh:message "P1661: тип суб'єкта не дозволено" ;
+    sh:or ( [ sh:path ex:sClass ; sh:qualifiedValueShape [ sh:in ( wd:Q35127 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official141 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q202444 wd:Q11879590 wd:Q12308941 wd:Q4167410 wd:Q4167836 wd:Q11266439 wd:Q11753321 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official142 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q3172759 wd:Q11460 wd:Q28823 wd:Q7832362 wd:Q24334685 wd:Q25810847 wd:Q943929 wd:Q223393 wd:Q60733114 wd:Q771035 wd:Q2578402 wd:Q13002315 wd:Q251777 wd:Q11921029 wd:Q11639 wd:Q1292119 wd:Q105575966 wd:Q188451 wd:Q11042 wd:Q737498 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official143 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q16521 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official144 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q2431196 wd:Q11424 wd:Q15416 wd:Q5398426 wd:Q21191270 wd:Q24856 wd:Q7725634 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official145 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q5 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official146 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q24634210 wd:Q61855877 wd:Q69154911 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official147 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q11086742 wd:Q63952888 wd:Q102364578 wd:Q100269041 wd:Q104775758 wd:Q202866 wd:Q581714 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official148 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q571 wd:Q47461344 wd:Q83790 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official149 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q8261 wd:Q38072107 wd:Q74574 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official150 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q215380 wd:Q2088357 wd:Q9212979 wd:Q281643 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official151 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q482994 wd:Q134556 wd:Q169930 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official152 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q7889 wd:Q209163 wd:Q7058673 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official153 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q11436 wd:Q1420 wd:Q43193 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official154 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q15056995 wd:Q29048322 wd:Q3231690 wd:Q21546143 wd:Q23866334 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official155 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q16334298 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official156 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q620615 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official157 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q37930 wd:Q1926935 wd:Q673383 wd:Q1002873 wd:Q129176525 wd:Q129176393 wd:Q126720640 wd:Q3528760 wd:Q2066703 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official158 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q2184 ) ] .
+
+ex:Official159 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q62633 wd:Q221457 ) ] .
+
+ex:Official160 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q5710 wd:Q5481 ) ] .
+
+ex:Official161 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q8646 ) ] .
+
+ex:Official162 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q23334 ) ] .
+
+ex:Official163 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q14773 ) ] .
+
+ex:Official164 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q42620 ) ] .
+
+ex:Official165 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q518617 ) ] .
+
+ex:Official166 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q713750 ) ] .
+
+ex:Official167 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q29520 ) ] .
+
+ex:Official168 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q458 ) ] .
+
+ex:Official169 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q5705 ) ] .
+
+ex:Official170 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q47588 ) ] .
+
+ex:Official171 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q17252 ) ] .
+
+ex:Official172 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q6583 ) ] .
+
+ex:Official173 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q650489 ) ] .
+
+ex:Official174 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q22890 ) ] .
+
+ex:Official175 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q29520 ) ] .
+
+ex:Official176 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1657833 wd:Q607459 wd:Q872285 wd:Q603624 wd:Q108151641 wd:Q4843341 wd:Q15132899 wd:Q25594375 wd:Q61951161 wd:Q96336410 wd:Q96336606 wd:Q113403829 wd:Q2454900 ) ] .
+
+ex:Official177 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q11772 ) ] .
+
+ex:Official178 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q219825 wd:Q219817 wd:Q877619 ) ] .
+
+ex:Official179 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: тип значення не дозволено" ;
+    sh:or ( [ sh:path ex:oClass ; sh:qualifiedValueShape [ sh:in ( wd:Q3624078 wd:Q1151405 wd:Q2577883 wd:Q15239622 wd:Q148837 wd:Q1250464 wd:Q3895768 wd:Q28171280 wd:Q59281 wd:Q6256 wd:Q161243 wd:Q170156 wd:Q3024240 wd:Q7275 wd:Q1145276 wd:Q43702 wd:Q182547 wd:Q48349 wd:Q1896989 wd:Q15304003 wd:Q3238337 wd:Q1620908 wd:Q253836 wd:Q5982983 wd:Q10711424 wd:Q678116 ) ] ; sh:qualifiedMinCount 1 ] [ sh:path ex:subject ; sh:in ( wd:Q1072012 wd:Q61029267 wd:Q214086 wd:Q689055 wd:Q176 ) ] ) .
+
+ex:Official180 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q126852 ) ] .
+
+ex:Official181 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "domain/range" ;
+    sh:message "P17: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q15 wd:Q48 wd:Q46 wd:Q55643 wd:Q49 wd:Q18 wd:Q27527 wd:Q828 wd:Q5401 ) ] .
+
+ex:Official182 a sh:NodeShape ; sh:targetClass ex:Case_P170 ; ex:label "domain/range" ;
+    sh:message "P170: тип значення не дозволено" ;
+    sh:or ( [ sh:path ex:oAny ; sh:qualifiedValueShape [ sh:in ( wd:Q5 wd:Q16334295 wd:Q14514600 wd:Q11019 wd:Q729 wd:Q43229 wd:Q16017119 wd:Q7397 wd:Q35273 wd:Q24229398 wd:Q60198807 wd:Q28640 wd:Q170584 wd:Q95074 wd:Q17442446 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official183 a sh:NodeShape ; sh:targetClass ex:Case_P170 ; ex:label "domain/range" ;
+    sh:message "P170: тип суб'єкта не дозволено" ;
+    sh:or ( [ sh:path ex:sAny ; sh:qualifiedValueShape [ sh:in ( wd:Q386724 wd:Q18593264 wd:Q170584 wd:Q2684591 wd:Q1656682 wd:Q321839 wd:Q17489659 wd:Q18706315 wd:Q2424752 wd:Q16686448 wd:Q80071 wd:Q151885 wd:Q58778 wd:Q483394 wd:Q14897293 wd:Q102345381 wd:Q2800000 wd:Q6056746 wd:Q431289 wd:Q174923 wd:Q189977 wd:Q24902509 ) ] ; sh:qualifiedMinCount 1 ] [ sh:path ex:subject ; sh:in ( wd:Q2 ) ] ) .
+
+ex:Official184 a sh:NodeShape ; sh:targetClass ex:Case_P170 ; ex:label "domain/range" ;
+    sh:message "P170: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q24238356 ) ] .
+
+ex:Official185 a sh:NodeShape ; sh:targetClass ex:Case_P170 ; ex:label "domain/range" ;
+    sh:message "P170: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q5 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official186 a sh:NodeShape ; sh:targetClass ex:Case_P170 ; ex:label "domain/range" ;
+    sh:message "P170: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q482994 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official187 a sh:NodeShape ; sh:targetClass ex:Case_P170 ; ex:label "domain/range" ;
+    sh:message "P170: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q105543609 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official188 a sh:NodeShape ; sh:targetClass ex:Case_P170 ; ex:label "domain/range" ;
+    sh:message "P170: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q4233718 ) ] .
+
+ex:Official189 a sh:NodeShape ; sh:targetClass ex:Case_P170 ; ex:label "domain/range" ;
+    sh:message "P170: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q61855877 wd:Q24634210 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official190 a sh:NodeShape ; sh:targetClass ex:Case_P170 ; ex:label "domain/range" ;
+    sh:message "P170: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q113070628 wd:Q105078662 wd:Q112663567 wd:Q113660857 wd:Q326489 wd:Q2985668 wd:Q8041 wd:Q215016 wd:Q115564437 wd:Q95726734 ) ] .
+
+ex:Official191 a sh:NodeShape ; sh:targetClass ex:Case_P178 ; ex:label "domain/range" ;
+    sh:message "P178: тип суб'єкта не дозволено" ;
+    sh:or ( [ sh:path ex:sAny ; sh:qualifiedValueShape [ sh:in ( wd:Q3249551 wd:Q317623 wd:Q58778 wd:Q1979154 wd:Q1630279 wd:Q116741534 wd:Q151885 wd:Q63437139 wd:Q10929058 wd:Q853614 wd:Q241317 wd:Q47146 wd:Q16686448 wd:Q4886 wd:Q620615 wd:Q20819677 wd:Q66661745 wd:Q17176533 wd:Q223557 wd:Q98924064 wd:Q13600188 wd:Q179661 wd:Q180703 wd:Q141245227 wd:Q134612820 wd:Q4485156 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official192 a sh:NodeShape ; sh:targetClass ex:Case_P178 ; ex:label "domain/range" ;
+    sh:message "P178: тип значення не дозволено" ;
+    sh:or ( [ sh:path ex:oAny ; sh:qualifiedValueShape [ sh:in ( wd:Q5 wd:Q43229 wd:Q177634 wd:Q895526 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official193 a sh:NodeShape ; sh:targetClass ex:Case_P178 ; ex:label "неправдоподібні" ;
+    sh:message "P178: суб'єкт і значення не існували одночасно" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:subject ?s ; ex:object ?o . { ?o f:endYear ?e . ?s f:startYear ?b } UNION { ?s f:endYear ?e . ?o f:startYear ?b } FILTER(?e < ?b) }""" ] .
+
+ex:Official194 a sh:NodeShape ; sh:targetClass ex:Case_P195 ; ex:label "domain/range" ;
+    sh:message "P195: тип суб'єкта не дозволено" ;
+    sh:or ( [ sh:path ex:sClass ; sh:qualifiedValueShape [ sh:in ( wd:Q2424752 wd:Q223557 wd:Q386724 wd:Q16889133 wd:Q16629185 wd:Q133250 wd:Q36161 wd:Q49848 wd:Q52827 wd:Q2159241 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official195 a sh:NodeShape ; sh:targetClass ex:Case_P195 ; ex:label "domain/range" ;
+    sh:message "P195: тип значення не дозволено" ;
+    sh:or ( [ sh:path ex:oAny ; sh:qualifiedValueShape [ sh:in ( wd:Q2668072 wd:Q43229 wd:Q811979 wd:Q3707858 wd:Q334453 wd:Q8513 wd:Q17489659 wd:Q15156455 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official196 a sh:NodeShape ; sh:targetClass ex:Case_P195 ; ex:label "неправдоподібні" ;
+    sh:message "P195: суб'єкт і значення не існували одночасно" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:subject ?s ; ex:object ?o . { ?o f:endYear ?e . ?s f:startYear ?b } UNION { ?s f:endYear ?e . ?o f:startYear ?b } FILTER(?e < ?b) }""" ] .
+
+ex:Official197 a sh:NodeShape ; sh:targetClass ex:Case_P195 ; ex:label "domain/range" ;
+    sh:message "P195: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q24238356 ) ] .
+
+ex:Official198 a sh:NodeShape ; sh:targetClass ex:Case_P195 ; ex:label "domain/range" ;
+    sh:message "P195: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q768717 ) ] .
+
+ex:Official199 a sh:NodeShape ; sh:targetClass ex:Case_P195 ; ex:label "domain/range" ;
+    sh:message "P195: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q5 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official200 a sh:NodeShape ; sh:targetClass ex:Case_P195 ; ex:label "domain/range" ;
+    sh:message "P195: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q120096663 ) ] .
+
+ex:Official201 a sh:NodeShape ; sh:targetClass ex:Case_P195 ; ex:label "domain/range" ;
+    sh:message "P195: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q503176 wd:Q654762 ) ] .
+
+ex:Official202 a sh:NodeShape ; sh:targetClass ex:Case_P2283 ; ex:label "неправдоподібні" ;
+    sh:message "P2283: суб'єкт і значення не існували одночасно" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:subject ?s ; ex:object ?o . { ?o f:endYear ?e . ?s f:startYear ?b } UNION { ?s f:endYear ?e . ?o f:startYear ?b } FILTER(?e < ?b) }""" ] .
+
+ex:Official203 a sh:NodeShape ; sh:targetClass ex:Case_P2283 ; ex:label "domain/range" ;
+    sh:message "P2283: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q165658 wd:Q1369644 ) ] .
+
+ex:Official204 a sh:NodeShape ; sh:targetClass ex:Case_P2283 ; ex:label "domain/range" ;
+    sh:message "P2283: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q113070628 wd:Q105078662 wd:Q112663567 wd:Q113660857 wd:Q326489 wd:Q2985668 wd:Q8041 wd:Q215016 wd:Q115564437 wd:Q95726734 ) ] .
+
+ex:Official205 a sh:NodeShape ; sh:targetClass ex:Case_P2283 ; ex:label "domain/range" ;
+    sh:message "P2283: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q63966 wd:Q94277753 wd:Q13156652 wd:Q13156651 wd:Q65559773 wd:Q13156650 wd:Q84583653 wd:Q608276 wd:Q369990 wd:Q643572 wd:Q21658271 ) ] .
+
+ex:Official206 a sh:NodeShape ; sh:targetClass ex:Case_P2283 ; ex:label "domain/range" ;
+    sh:message "P2283: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1195592 wd:Q1839187 wd:Q275036 wd:Q797818 wd:Q1436472 wd:Q187510 wd:Q898512 wd:Q2822895 wd:Q308567 ) ] .
+
+ex:Official207 a sh:NodeShape ; sh:targetClass ex:Case_P275 ; ex:label "domain/range" ;
+    sh:message "P275: тип суб'єкта не дозволено" ;
+    sh:or ( [ sh:path ex:sClass ; sh:qualifiedValueShape [ sh:in ( wd:Q386724 wd:Q42848 wd:Q8513 wd:Q3052382 wd:Q2668072 wd:Q18593264 wd:Q1574516 wd:Q14897293 wd:Q16889133 wd:Q49848 wd:Q41796 ) ] ; sh:qualifiedMinCount 1 ] [ sh:path ex:subject ; sh:in ( wd:Q14075 wd:Q15138389 ) ] ) .
+
+ex:Official208 a sh:NodeShape ; sh:targetClass ex:Case_P275 ; ex:label "domain/range" ;
+    sh:message "P275: тип значення не дозволено" ;
+    sh:or ( [ sh:path ex:oClass ; sh:qualifiedValueShape [ sh:in ( wd:Q77205602 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official209 a sh:NodeShape ; sh:targetClass ex:Case_P275 ; ex:label "domain/range" ;
+    sh:message "P275: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q218616 ) ] .
+
+ex:Official210 a sh:NodeShape ; sh:targetClass ex:Case_P275 ; ex:label "domain/range" ;
+    sh:message "P275: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q19652 wd:Q7257361 ) ] .
+
+ex:Official211 a sh:NodeShape ; sh:targetClass ex:Case_P275 ; ex:label "domain/range" ;
+    sh:message "P275: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q61005058 ) ] .
+
+ex:Official212 a sh:NodeShape ; sh:targetClass ex:Case_P275 ; ex:label "domain/range" ;
+    sh:message "P275: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1444631 wd:Q17042291 wd:Q1414510 wd:Q348303 wd:Q1254596 wd:Q322948 wd:Q17121671 wd:Q846616 wd:Q1124860 wd:Q87409986 wd:Q18344644 wd:Q17144905 ) ] .
+
+ex:Official213 a sh:NodeShape ; sh:targetClass ex:Case_P277 ; ex:label "domain/range" ;
+    sh:message "P277: тип значення не дозволено" ;
+    sh:or ( [ sh:path ex:oAny ; sh:qualifiedValueShape [ sh:in ( wd:Q9143 wd:Q188860 wd:Q165194 wd:Q629206 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official214 a sh:NodeShape ; sh:targetClass ex:Case_P277 ; ex:label "domain/range" ;
+    sh:message "P277: тип суб'єкта не дозволено" ;
+    sh:or ( [ sh:path ex:sAny ; sh:qualifiedValueShape [ sh:in ( wd:Q7397 wd:Q124590 wd:Q3428776 wd:Q8513 wd:Q324254 wd:Q1469824 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official215 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "неправдоподібні" ;
+    sh:message "P279: суб'єкт і значення не існували одночасно" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:subject ?s ; ex:object ?o . { ?o f:endYear ?e . ?s f:startYear ?b } UNION { ?s f:endYear ?e . ?o f:startYear ?b } FILTER(?e < ?b) }""" ] .
+
+ex:Official216 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q223557 wd:Q16686022 wd:Q8205328 wd:Q10273457 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official217 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q11266439 wd:Q13406463 wd:Q4167836 wd:Q18616576 wd:Q4167410 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official218 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q34379 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official219 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q2716583 ) ] .
+
+ex:Official220 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q35120 ) ] .
+
+ex:Official221 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q136433660 ) ] .
+
+ex:Official222 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q735 wd:Q55336315 wd:Q2018526 ) ] .
+
+ex:Official223 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q36649 ) ] .
+
+ex:Official224 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q184485 ) ] .
+
+ex:Official225 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q2864737 ) ] .
+
+ex:Official226 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q10988986 ) ] .
+
+ex:Official227 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q213156 ) ] .
+
+ex:Official228 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q682010 ) ] .
+
+ex:Official229 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q473743 ) ] .
+
+ex:Official230 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q2394336 ) ] .
+
+ex:Official231 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q337907 ) ] .
+
+ex:Official232 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q112193769 ) ] .
+
+ex:Official233 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q2684591 ) ] .
+
+ex:Official234 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q58778 ) ] .
+
+ex:Official235 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q26907166 ) ] .
+
+ex:Official236 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q5 ) ] .
+
+ex:Official237 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q12737077 ) ] .
+
+ex:Official238 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q4164871 wd:Q1622925 ) ] .
+
+ex:Official239 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q8148 ) ] .
+
+ex:Official240 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q94489757 ) ] .
+
+ex:Official241 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q134264207 ) ] .
+
+ex:Official242 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q134261520 ) ] .
+
+ex:Official243 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q93868746 ) ] .
+
+ex:Official244 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1027879 ) ] .
+
+ex:Official245 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q108523499 wd:Q825762 wd:Q295089 wd:Q390562 ) ] .
+
+ex:Official246 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q132007792 wd:Q216762 wd:Q645955 wd:Q59259733 wd:Q135915503 ) ] .
+
+ex:Official247 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q2268379 wd:Q1665604 wd:Q4489474 ) ] .
+
+ex:Official248 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q182933 ) ] .
+
+ex:Official249 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q472971 wd:Q131030 ) ] .
+
+ex:Official250 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q16889133 ) ] .
+
+ex:Official251 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q370502 ) ] .
+
+ex:Official252 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q3552958 ) ] .
+
+ex:Official253 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "domain/range" ;
+    sh:message "P279: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q1190554 wd:Q141750103 wd:Q2141565 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official254 a sh:NodeShape ; sh:targetClass ex:Case_P287 ; ex:label "domain/range" ;
+    sh:message "P287: тип суб'єкта не дозволено" ;
+    sh:or ( [ sh:path ex:sAny ; sh:qualifiedValueShape [ sh:in ( wd:Q16686448 wd:Q10929058 wd:Q98142361 wd:Q17489659 wd:Q1886349 wd:Q11308707 wd:Q10299808 wd:Q609781 wd:Q1437361 wd:Q95074 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official255 a sh:NodeShape ; sh:targetClass ex:Case_P287 ; ex:label "domain/range" ;
+    sh:message "P287: тип значення не дозволено" ;
+    sh:or ( [ sh:path ex:oClass ; sh:qualifiedValueShape [ sh:in ( wd:Q5 wd:Q327245 wd:Q4830453 wd:Q31855 wd:Q95074 wd:Q14623646 wd:Q43229 wd:Q12737077 wd:Q16334295 wd:Q55155641 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official256 a sh:NodeShape ; sh:targetClass ex:Case_P287 ; ex:label "domain/range" ;
+    sh:message "P287: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q7889 wd:Q131436 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official257 a sh:NodeShape ; sh:targetClass ex:Case_P287 ; ex:label "domain/range" ;
+    sh:message "P287: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q811979 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official258 a sh:NodeShape ; sh:targetClass ex:Case_P3033 ; ex:label "domain/range" ;
+    sh:message "P3033: тип суб'єкта не дозволено" ;
+    sh:or ( [ sh:path ex:sClass ; sh:qualifiedValueShape [ sh:in ( wd:Q7397 wd:Q40056 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official259 a sh:NodeShape ; sh:targetClass ex:Case_P3033 ; ex:label "domain/range" ;
+    sh:message "P3033: тип значення не дозволено" ;
+    sh:or ( [ sh:path ex:oClass ; sh:qualifiedValueShape [ sh:in ( wd:Q891055 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official260 a sh:NodeShape ; sh:targetClass ex:Case_P306 ; ex:label "domain/range" ;
+    sh:message "P306: тип суб'єкта не дозволено" ;
+    sh:or ( [ sh:path ex:sAny ; sh:qualifiedValueShape [ sh:in ( wd:Q7397 wd:Q1183543 wd:Q9143 wd:Q7889 wd:Q16070115 wd:Q17451 wd:Q55990535 wd:Q122967152 wd:Q136353271 wd:Q124030841 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official261 a sh:NodeShape ; sh:targetClass ex:Case_P306 ; ex:label "domain/range" ;
+    sh:message "P306: тип значення не дозволено" ;
+    sh:or ( [ sh:path ex:oAny ; sh:qualifiedValueShape [ sh:in ( wd:Q9135 ) ] ; sh:qualifiedMinCount 1 ] [ sh:path ex:subject ; sh:in ( wd:Q174666 ) ] ) .
+
+ex:Official262 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q735 ) ] .
+
+ex:Official263 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "неправдоподібні" ;
+    sh:message "P31: суб'єкт і значення не існували одночасно" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:subject ?s ; ex:object ?o . { ?o f:endYear ?e . ?s f:startYear ?b } UNION { ?s f:endYear ?e . ?o f:startYear ?b } FILTER(?e < ?b) }""" ] .
+
+ex:Official264 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q44597997 wd:Q44601380 ) ] .
+
+ex:Official265 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q15138389 wd:Q29934200 wd:Q51885771 ) ] .
+
+ex:Official266 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q171283 ) ] .
+
+ex:Official267 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q467 wd:Q6581072 wd:Q24630543 wd:Q84048852 ) ] .
+
+ex:Official268 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q8441 wd:Q6581097 wd:Q100911674 wd:Q84048850 ) ] .
+
+ex:Official269 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q24574745 ) ] .
+
+ex:Official270 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q18593264 ) ] .
+
+ex:Official271 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q916475 wd:Q10387684 wd:Q10387575 wd:Q916333 wd:Q13423591 ) ] .
+
+ex:Official272 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q17125263 wd:Q4110598 wd:Q15077007 wd:Q226008 wd:Q58287519 ) ] .
+
+ex:Official273 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q6561427 wd:Q4485157 wd:Q1121542 wd:Q5647425 wd:Q132178594 ) ] .
+
+ex:Official274 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q24633474 wd:Q3276244 wd:Q20899 ) ] .
+
+ex:Official275 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q468388 wd:Q1062345 wd:Q466466 ) ] .
+
+ex:Official276 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q3908516 wd:Q1323528 wd:Q91038239 wd:Q56279965 ) ] .
+
+ex:Official277 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q638 wd:Q170412 wd:Q207628 wd:Q2188189 wd:Q15835903 ) ] .
+
+ex:Official278 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q208569 wd:Q222910 wd:Q4176708 wd:Q209939 wd:Q60030240 wd:Q4712779 wd:Q108064011 wd:Q68902449 ) ] .
+
+ex:Official279 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1892995 wd:Q3975953 wd:Q963099 ) ] .
+
+ex:Official280 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q3303814 wd:Q723849 wd:Q20737336 wd:Q61570090 wd:Q1242743 wd:Q734454 wd:Q82384463 wd:Q64547452 wd:Q207393 wd:Q1138081 wd:Q31281198 wd:Q3622455 wd:Q368281 ) ] .
+
+ex:Official281 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q20089094 wd:Q20135338 wd:Q97556069 wd:Q14875859 ) ] .
+
+ex:Official282 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q217199 wd:Q29652773 wd:Q107022156 wd:Q492264 wd:Q5049564 wd:Q1193470 wd:Q93540236 ) ] .
+
+ex:Official283 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q212148 wd:Q647653 wd:Q215911 wd:Q464769 wd:Q658334 wd:Q85477 wd:Q189201 wd:Q271802 wd:Q181014 wd:Q140544 wd:Q599510 wd:Q6941842 wd:Q53831 wd:Q23817390 wd:Q638569 wd:Q11821942 wd:Q836571 wd:Q3408995 ) ] .
+
+ex:Official284 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q639197 wd:Q21998559 ) ] .
+
+ex:Official285 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q193217 wd:Q202534 wd:Q178122 wd:Q1033831 ) ] .
+
+ex:Official286 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q109940 wd:Q29596700 wd:Q12374879 wd:Q1928277 wd:Q29598000 wd:Q12367929 wd:Q25521422 wd:Q12374821 wd:Q12371368 ) ] .
+
+ex:Official287 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q174873 wd:Q11499279 wd:Q2631975 ) ] .
+
+ex:Official288 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q216860 wd:Q4797274 wd:Q2737175 ) ] .
+
+ex:Official289 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q3482281 ) ] .
+
+ex:Official290 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1746015 wd:Q17126392 wd:Q1414262 wd:Q1746025 wd:Q10349334 wd:Q1746023 wd:Q7190206 ) ] .
+
+ex:Official291 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q131269 wd:Q7933385 wd:Q1546995 wd:Q543020 wd:Q857538 wd:Q1999051 wd:Q2308166 wd:Q903425 wd:Q3070575 wd:Q1045984 ) ] .
+
+ex:Official292 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q202287 wd:Q11565443 ) ] .
+
+ex:Official293 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q11371841 wd:Q923298 wd:Q11487510 wd:Q937364 wd:Q368926 wd:Q29598462 ) ] .
+
+ex:Official294 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q9734 wd:Q2142754 wd:Q1889001 wd:Q15077165 ) ] .
+
+ex:Official295 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q203005 wd:Q11374147 wd:Q388383 ) ] .
+
+ex:Official296 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q8701407 wd:Q1464124 ) ] .
+
+ex:Official297 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q211025 wd:Q1677377 ) ] .
+
+ex:Official298 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q65598315 wd:Q56599584 ) ] .
+
+ex:Official299 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1344 wd:Q2743 wd:Q918727 wd:Q643684 wd:Q27976507 wd:Q148163 wd:Q16154635 wd:Q41425 ) ] .
+
+ex:Official300 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q7354827 wd:Q785479 wd:Q3084465 wd:Q208080 wd:Q13220650 wd:Q7099147 wd:Q105906205 wd:Q377258 wd:Q1457481 wd:Q908705 wd:Q210675 wd:Q24678689 wd:Q17084138 ) ] .
+
+ex:Official301 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q56572789 wd:Q591990 wd:Q502658 wd:Q23817363 wd:Q829147 wd:Q265147 wd:Q261434 wd:Q102189017 wd:Q25452063 wd:Q943929 wd:Q105575966 ) ] .
+
+ex:Official302 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q214272 ) ] .
+
+ex:Official303 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q155171 ) ] .
+
+ex:Official304 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q63068880 ) ] .
+
+ex:Official305 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q2188189 wd:Q207628 ) ] .
+
+ex:Official306 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1065742 wd:Q1076513 wd:Q685884 wd:Q235858 ) ] .
+
+ex:Official307 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q19829125 ) ] .
+
+ex:Official308 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q6581097 wd:Q6581072 wd:Q3031 wd:Q3010 ) ] .
+
+ex:Official309 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q5883980 ) ] .
+
+ex:Official310 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q624669 ) ] .
+
+ex:Official311 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q242488 wd:Q320568 ) ] .
+
+ex:Official312 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q89061424 wd:Q98966385 wd:Q73169841 wd:Q46076028 wd:Q73164596 wd:Q98966375 wd:Q98966378 wd:Q73155718 wd:Q67630359 wd:Q73168492 wd:Q98966337 wd:Q108295395 wd:Q73153647 wd:Q107973786 wd:Q107737414 wd:Q192620 wd:Q98966335 wd:Q388505 wd:Q10436169 wd:Q109562028 ) ] .
+
+ex:Official313 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q106039 wd:Q17549077 wd:Q47740 wd:Q7325 wd:Q6926246 wd:Q10090 ) ] .
+
+ex:Official314 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q5292 ) ] .
+
+ex:Official315 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q639669 ) ] .
+
+ex:Official316 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q21561303 ) ] .
+
+ex:Official317 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q35120 ) ] .
+
+ex:Official318 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q95074 wd:Q14897293 wd:Q15796005 wd:Q3895768 wd:Q116780221 ) ] .
+
+ex:Official319 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q11639 wd:Q201022 ) ] .
+
+ex:Official320 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q21518270 wd:Q14784328 wd:Q21507383 ) ] .
+
+ex:Official321 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q42915628 ) ] .
+
+ex:Official322 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q7283 ) ] .
+
+ex:Official323 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q5889469 ) ] .
+
+ex:Official324 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q112042224 ) ] .
+
+ex:Official325 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q2650048 wd:Q916333 wd:Q2035304 ) ] .
+
+ex:Official326 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q115095765 ) ] .
+
+ex:Official327 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q78817465 wd:Q20085850 wd:Q3656924 wd:Q130354436 ) ] .
+
+ex:Official328 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q557141 wd:Q1792321 wd:Q17514 wd:Q17516 ) ] .
+
+ex:Official329 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q18821702 ) ] .
+
+ex:Official330 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q3966183 ) ] .
+
+ex:Official331 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q571 ) ] .
+
+ex:Official332 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1774805 wd:Q1166153 wd:Q105933250 wd:Q623554 wd:Q4115075 ) ] .
+
+ex:Official333 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q2762504 wd:Q828322 wd:Q185029 wd:Q380266 wd:Q116790414 wd:Q116790461 wd:Q54767 wd:Q175173 wd:Q11064557 ) ] .
+
+ex:Official334 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q159979 wd:Q31184 wd:Q7560 wd:Q7565 wd:Q7569 ) ] .
+
+ex:Official335 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q36649 wd:Q488383 wd:Q223557 ) ] .
+
+ex:Official336 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q735 wd:Q55336315 wd:Q2018526 ) ] .
+
+ex:Official337 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q36649 wd:Q207241 ) ] .
+
+ex:Official338 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q184485 ) ] .
+
+ex:Official339 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q8242 ) ] .
+
+ex:Official340 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q2864737 ) ] .
+
+ex:Official341 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q16675884 ) ] .
+
+ex:Official342 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q10988986 wd:Q763631 ) ] .
+
+ex:Official343 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q213156 ) ] .
+
+ex:Official344 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q682010 ) ] .
+
+ex:Official345 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q473743 ) ] .
+
+ex:Official346 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q11633 wd:Q166509 wd:Q3879271 ) ] .
+
+ex:Official347 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q2394336 ) ] .
+
+ex:Official348 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q11629 wd:Q174705 wd:Q50030 wd:Q1400853 ) ] .
+
+ex:Official349 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q11634 wd:Q17310537 wd:Q3476508 ) ] .
+
+ex:Official350 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q2921001 ) ] .
+
+ex:Official351 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q337907 ) ] .
+
+ex:Official352 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1355413 ) ] .
+
+ex:Official353 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1412362 ) ] .
+
+ex:Official354 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q33095807 ) ] .
+
+ex:Official355 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q3577509 ) ] .
+
+ex:Official356 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q2684591 ) ] .
+
+ex:Official357 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q58778 ) ] .
+
+ex:Official358 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q10884 ) ] .
+
+ex:Official359 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q19595246 wd:Q96196475 wd:Q106485190 wd:Q120200559 ) ] .
+
+ex:Official360 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q5138347 ) ] .
+
+ex:Official361 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q18631232 wd:Q19605764 wd:Q510785 ) ] .
+
+ex:Official362 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q16502 ) ] .
+
+ex:Official363 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q4406616 ) ] .
+
+ex:Official364 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1355413 ) ] .
+
+ex:Official365 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q8148 ) ] .
+
+ex:Official366 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q8148 ) ] .
+
+ex:Official367 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q261636 ) ] .
+
+ex:Official368 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q269415 ) ] .
+
+ex:Official369 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q7927917 ) ] .
+
+ex:Official370 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q63412991 wd:Q110875181 ) ] .
+
+ex:Official371 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q315 ) ] .
+
+ex:Official372 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1078913 ) ] .
+
+ex:Official373 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q8434 ) ] .
+
+ex:Official374 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q106974938 wd:Q106974939 ) ] .
+
+ex:Official375 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1145397 ) ] .
+
+ex:Official376 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q15780329 wd:Q117816838 wd:Q117806335 wd:Q117289741 wd:Q116984826 wd:Q116984653 wd:Q116984649 wd:Q116984641 wd:Q66808903 wd:Q63998451 ) ] .
+
+ex:Official377 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q11635 ) ] .
+
+ex:Official378 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q5891 ) ] .
+
+ex:Official379 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q3565868 ) ] .
+
+ex:Official380 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q590490 ) ] .
+
+ex:Official381 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q4393107 wd:Q65963104 wd:Q111223304 wd:Q111241092 wd:Q111241100 wd:Q111241357 ) ] .
+
+ex:Official382 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q101552184 wd:Q58806721 wd:Q108028709 wd:Q108028700 wd:Q107458055 wd:Q96604496 wd:Q108308863 wd:Q105760475 ) ] .
+
+ex:Official383 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q7927917 ) ] .
+
+ex:Official384 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q668711 wd:Q22669665 ) ] .
+
+ex:Official385 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1399352 ) ] .
+
+ex:Official386 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q94489757 ) ] .
+
+ex:Official387 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q12271 wd:Q65805058 wd:Q1349760 wd:Q46261 wd:Q236122 ) ] .
+
+ex:Official388 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q11642 ) ] .
+
+ex:Official389 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q212431 ) ] .
+
+ex:Official390 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q184784 ) ] .
+
+ex:Official391 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q161439 ) ] .
+
+ex:Official392 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q192296 ) ] .
+
+ex:Official393 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q202344 wd:Q393148 wd:Q339380 wd:Q6912675 wd:Q3831116 wd:Q1366370 wd:Q335414 wd:Q3985225 wd:Q1084059 wd:Q109361415 wd:Q2642350 wd:Q12378012 ) ] .
+
+ex:Official394 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q11417 wd:Q3705105 wd:Q857972 ) ] .
+
+ex:Official395 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q15220419 ) ] .
+
+ex:Official396 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1400612 ) ] .
+
+ex:Official397 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q18281 ) ] .
+
+ex:Official398 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q203209 ) ] .
+
+ex:Official399 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q180494 wd:Q24284321 ) ] .
+
+ex:Official400 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q82604 ) ] .
+
+ex:Official401 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q55960075 ) ] .
+
+ex:Official402 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q192521 ) ] .
+
+ex:Official403 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q184793 ) ] .
+
+ex:Official404 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q196113 ) ] .
+
+ex:Official405 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q24869 wd:Q24865 wd:Q336144 wd:Q455315 wd:Q29168811 ) ] .
+
+ex:Official406 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q229390 wd:Q120243801 wd:Q111241092 wd:Q1320115 ) ] .
+
+ex:Official407 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1366112 wd:Q122143112 ) ] .
+
+ex:Official408 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q28968258 wd:Q18089617 wd:Q28968511 wd:Q124242658 wd:Q18089587 wd:Q25405194 wd:Q116771444 ) ] .
+
+ex:Official409 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q987831 ) ] .
+
+ex:Official410 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q21191019 ) ] .
+
+ex:Official411 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q315 ) ] .
+
+ex:Official412 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1369644 ) ] .
+
+ex:Official413 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1107 ) ] .
+
+ex:Official414 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q662729 wd:Q211236 ) ] .
+
+ex:Official415 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q557141 ) ] .
+
+ex:Official416 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q118189123 wd:Q111241092 wd:Q111223304 wd:Q111241100 wd:Q111241357 ) ] .
+
+ex:Official417 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q104541980 wd:Q107408274 ) ] .
+
+ex:Official418 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1343020 ) ] .
+
+ex:Official419 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1257444 wd:Q52162262 wd:Q52207310 wd:Q52207399 wd:Q28146524 wd:Q101716172 wd:Q117216668 ) ] .
+
+ex:Official420 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q123490564 wd:Q104439050 wd:Q104438889 wd:Q104439055 wd:Q1268687 wd:Q4140840 wd:Q104438884 wd:Q1585442 wd:Q107737653 wd:Q104438898 wd:Q122965806 wd:Q104438918 ) ] .
+
+ex:Official421 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q21752591 wd:Q63154570 wd:Q131872574 ) ] .
+
+ex:Official422 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q26160672 ) ] .
+
+ex:Official423 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q8261 wd:Q49084 wd:Q472808 wd:Q149537 wd:Q105420 wd:Q125544547 wd:Q19357149 wd:Q1279564 wd:Q12106333 wd:Q133500522 wd:Q20024995 wd:Q111180384 wd:Q80056 wd:Q65085460 wd:Q5457615 wd:Q119318561 ) ] .
+
+ex:Official424 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q2552040 ) ] .
+
+ex:Official425 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q26961029 wd:Q26932615 ) ] .
+
+ex:Official426 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q131531819 wd:Q131531858 ) ] .
+
+ex:Official427 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q116920433 ) ] .
+
+ex:Official428 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q106376619 wd:Q106343524 wd:Q18093573 ) ] .
+
+ex:Official429 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q6549529 ) ] .
+
+ex:Official430 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q4308 ) ] .
+
+ex:Official431 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q18325436 wd:Q240625 wd:Q18325483 wd:Q18325460 wd:Q67883649 wd:Q111110126 wd:Q97118982 wd:Q111034948 wd:Q111037101 ) ] .
+
+ex:Official432 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q5369900 ) ] .
+
+ex:Official433 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q183484 ) ] .
+
+ex:Official434 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q28528178 wd:Q15954665 wd:Q124844451 wd:Q42182030 ) ] .
+
+ex:Official435 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q622548 ) ] .
+
+ex:Official436 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q848991 ) ] .
+
+ex:Official437 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q71683375 ) ] .
+
+ex:Official438 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q88008417 wd:Q348303 ) ] .
+
+ex:Official439 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q49084 wd:Q8261 wd:Q25379 wd:Q3328821 wd:Q1279564 wd:Q133500522 wd:Q119318561 wd:Q5185279 wd:Q12106333 wd:Q16324495 ) ] .
+
+ex:Official440 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q5300 ) ] .
+
+ex:Official441 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q4119870 wd:Q12042160 ) ] .
+
+ex:Official442 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q136466138 wd:Q136465905 ) ] .
+
+ex:Official443 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q3002431 wd:Q864825 wd:Q21192427 ) ] .
+
+ex:Official444 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q370502 wd:Q472971 wd:Q131030 ) ] .
+
+ex:Official445 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q10383930 wd:Q11826511 ) ] .
+
+ex:Official446 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q149789 wd:Q88537331 wd:Q5015128 wd:Q2901333 wd:Q112149813 ) ] .
+
+ex:Official447 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1588658 ) ] .
+
+ex:Official448 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q178285 ) ] .
+
+ex:Official449 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q3288281 wd:Q87741364 wd:Q1395577 wd:Q2762504 wd:Q906556 wd:Q1046920 ) ] .
+
+ex:Official450 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1130645 wd:Q1015325 wd:Q506883 wd:Q21125433 ) ] .
+
+ex:Official451 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q461524 ) ] .
+
+ex:Official452 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q131401 ) ] .
+
+ex:Official453 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q11660 ) ] .
+
+ex:Official454 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q8274 ) ] .
+
+ex:Official455 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q37555 wd:Q172937 wd:Q2155148 wd:Q4639678 wd:Q4641578 wd:Q18028614 wd:Q18028617 wd:Q18028619 wd:Q18028624 ) ] .
+
+ex:Official456 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q502895 ) ] .
+
+ex:Official457 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q3552958 ) ] .
+
+ex:Official458 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q51796 ) ] .
+
+ex:Official459 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1149947 ) ] .
+
+ex:Official460 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q291 ) ] .
+
+ex:Official461 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q270171 wd:Q719645 wd:Q841983 wd:Q918887 wd:Q2073093 wd:Q3246734 wd:Q4132319 wd:Q4274081 wd:Q5281629 wd:Q5806951 wd:Q6124900 wd:Q6865030 wd:Q7202981 wd:Q7206420 wd:Q7278966 wd:Q7322429 wd:Q7611194 wd:Q41339170 wd:Q58959170 wd:Q59112725 wd:Q59590412 wd:Q59604726 wd:Q59913845 wd:Q60679829 wd:Q61034545 wd:Q61996919 wd:Q61996997 wd:Q62713833 wd:Q64445892 wd:Q64447045 wd:Q64682895 wd:Q64764212 wd:Q66679998 wd:Q67175754 wd:Q72857184 wd:Q81212296 wd:Q95482440 wd:Q106612454 wd:Q106612650 wd:Q106826394 wd:Q107124972 wd:Q109663871 wd:Q110736830 wd:Q113577985 wd:Q123177475 ) ] .
+
+ex:Official462 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q193955 wd:Q193934 wd:Q128093 wd:Q990683 wd:Q361880 wd:Q2558308 wd:Q241996 wd:Q17994250 wd:Q16929794 wd:Q12566525 wd:Q124685562 wd:Q11502500 wd:Q1009641 wd:Q1294318 ) ] .
+
+ex:Official463 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q374116 wd:Q2254524 wd:Q18640194 wd:Q3257863 wd:Q1987723 wd:Q2238889 wd:Q623605 wd:Q836867 wd:Q2084126 wd:Q1976835 wd:Q684883 wd:Q297163 wd:Q2598061 wd:Q474686 wd:Q2695327 wd:Q385422 wd:Q2768798 wd:Q2351283 wd:Q356838 wd:Q2868354 wd:Q2456069 wd:Q12013554 wd:Q1877290 wd:Q61978174 wd:Q1018126 wd:Q56316683 wd:Q135509402 ) ] .
+
+ex:Official464 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q162244 wd:Q290691 wd:Q6498903 wd:Q110910 wd:Q188784 wd:Q12218723 ) ] .
+
+ex:Official465 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q526231 wd:Q245204 wd:Q55712911 wd:Q215972 wd:Q2595584 wd:Q12317360 wd:Q27623618 wd:Q3775957 ) ] .
+
+ex:Official466 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q185529 wd:Q291 wd:Q93204 wd:Q25110269 wd:Q430525 wd:Q157443 wd:Q459290 wd:Q790192 wd:Q275934 wd:Q842256 wd:Q1135802 wd:Q17175676 wd:Q12912091 ) ] .
+
+ex:Official467 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q172067 wd:Q689445 wd:Q1046788 wd:Q219559 ) ] .
+
+ex:Official468 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q503106 wd:Q242492 wd:Q478804 wd:Q231302 wd:Q237338 ) ] .
+
+ex:Official469 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "domain/range" ;
+    sh:message "P31: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q9748 wd:Q4025234 wd:Q2991770 wd:Q871420 wd:Q633441 wd:Q1746028 wd:Q715123 wd:Q3406328 wd:Q11338076 wd:Q42889208 wd:Q951526 wd:Q779024 wd:Q24896839 wd:Q2991803 wd:Q210216 wd:Q2802627 wd:Q2699309 wd:Q1954097 wd:Q1783700 wd:Q1852234 wd:Q8349093 ) ] .
+
+ex:Official470 a sh:NodeShape ; sh:targetClass ex:Case_P361 ; ex:label "domain/range" ;
+    sh:message "P361: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q18616576 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official471 a sh:NodeShape ; sh:targetClass ex:Case_P361 ; ex:label "domain/range" ;
+    sh:message "P361: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q5 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official472 a sh:NodeShape ; sh:targetClass ex:Case_P361 ; ex:label "domain/range" ;
+    sh:message "P361: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q55850593 wd:Q55850643 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official473 a sh:NodeShape ; sh:targetClass ex:Case_P361 ; ex:label "domain/range" ;
+    sh:message "P361: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q543287 ) ] .
+
+ex:Official474 a sh:NodeShape ; sh:targetClass ex:Case_P361 ; ex:label "domain/range" ;
+    sh:message "P361: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q17459 wd:Q42671570 ) ] .
+
+ex:Official475 a sh:NodeShape ; sh:targetClass ex:Case_P361 ; ex:label "domain/range" ;
+    sh:message "P361: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q114058172 wd:Q111183874 wd:Q98822806 wd:Q56196481 wd:Q137255 wd:Q298956 wd:Q4654691 wd:Q128210968 wd:Q298914 wd:Q137069 wd:Q13218505 wd:Q115051763 wd:Q1028889 ) ] .
+
+ex:Official476 a sh:NodeShape ; sh:targetClass ex:Case_P361 ; ex:label "domain/range" ;
+    sh:message "P361: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q825762 ) ] .
+
+ex:Official477 a sh:NodeShape ; sh:targetClass ex:Case_P361 ; ex:label "domain/range" ;
+    sh:message "P361: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q130979044 wd:Q27809653 wd:Q101369347 wd:Q1379733 ) ] .
+
+ex:Official478 a sh:NodeShape ; sh:targetClass ex:Case_P361 ; ex:label "domain/range" ;
+    sh:message "P361: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q583261 ) ] .
+
+ex:Official479 a sh:NodeShape ; sh:targetClass ex:Case_P361 ; ex:label "domain/range" ;
+    sh:message "P361: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q42915628 wd:Q7703957 ) ] .
+
+ex:Official480 a sh:NodeShape ; sh:targetClass ex:Case_P361 ; ex:label "domain/range" ;
+    sh:message "P361: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q120096663 ) ] .
+
+ex:Official481 a sh:NodeShape ; sh:targetClass ex:Case_P366 ; ex:label "domain/range" ;
+    sh:message "P366: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q12334450 ) ] .
+
+ex:Official482 a sh:NodeShape ; sh:targetClass ex:Case_P366 ; ex:label "domain/range" ;
+    sh:message "P366: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q5 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official483 a sh:NodeShape ; sh:targetClass ex:Case_P366 ; ex:label "domain/range" ;
+    sh:message "P366: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q94489757 ) ] .
+
+ex:Official484 a sh:NodeShape ; sh:targetClass ex:Case_P366 ; ex:label "domain/range" ;
+    sh:message "P366: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q176953 ) ] .
+
+ex:Official485 a sh:NodeShape ; sh:targetClass ex:Case_P366 ; ex:label "domain/range" ;
+    sh:message "P366: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q11004 wd:Q3314483 wd:Q1364 wd:Q1470762 ) ] .
+
+ex:Official486 a sh:NodeShape ; sh:targetClass ex:Case_P366 ; ex:label "domain/range" ;
+    sh:message "P366: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q188840 ) ] .
+
+ex:Official487 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: тип значення не дозволено" ;
+    sh:or ( [ sh:path ex:oAny ; sh:qualifiedValueShape [ sh:in ( wd:Q241317 wd:Q60644919 wd:Q6368 wd:Q1406 wd:Q14116 wd:Q13522376 wd:Q388 wd:Q170434 wd:Q600659 wd:Q26884850 wd:Q8076 wd:Q48493 wd:Q9135 wd:Q205020 wd:Q173212 wd:Q4202064 wd:Q2916479 wd:Q102676349 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official488 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: тип суб'єкта не дозволено" ;
+    sh:or ( [ sh:path ex:sAny ; sh:qualifiedValueShape [ sh:in ( wd:Q40056 wd:Q7397 wd:Q28114058 wd:Q40213094 wd:Q7889 wd:Q416 wd:Q192851 wd:Q7927908 wd:Q47146 wd:Q165194 wd:Q11253473 wd:Q222910 wd:Q904997 wd:Q128093 wd:Q116741534 wd:Q535741 wd:Q1137109 wd:Q5256141 wd:Q12538706 wd:Q62651817 wd:Q97180164 wd:Q80831 wd:Q8513 wd:Q2988681 wd:Q5610543 wd:Q210167 wd:Q125251322 wd:Q15220419 wd:Q173167 wd:Q317623 wd:Q193395 wd:Q216158 wd:Q629206 wd:Q109324699 wd:Q135911675 ) ] ; sh:qualifiedMinCount 1 ] [ sh:path ex:subject ; sh:in ( wd:Q17517 wd:Q3783103 wd:Q61449115 wd:Q61448957 ) ] ) .
+
+ex:Official489 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q83370 wd:Q483132 wd:Q484892 wd:Q11230 wd:Q11248 wd:Q5046 wd:Q3569290 wd:Q18168774 wd:Q107269746 wd:Q483881 ) ] .
+
+ex:Official490 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q75687 wd:Q43627 ) ] .
+
+ex:Official491 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q2766 wd:Q2796 wd:Q9479 ) ] .
+
+ex:Official492 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q3251801 wd:Q44571 wd:Q381 wd:Q14944085 ) ] .
+
+ex:Official493 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1323662 ) ] .
+
+ex:Official494 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q64513817 wd:Q98967383 ) ] .
+
+ex:Official495 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q15281614 ) ] .
+
+ex:Official496 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q16991786 wd:Q456078 wd:Q368215 wd:Q725130 wd:Q22907849 wd:Q59510068 wd:Q5520058 wd:Q5519774 wd:Q28444637 wd:Q79576 wd:Q1486288 wd:Q5602848 wd:Q42328566 wd:Q22905933 wd:Q932688 wd:Q135288 wd:Q3070866 wd:Q58379130 wd:Q31708 wd:Q17238705 wd:Q1052025 wd:Q7208667 wd:Q337535 wd:Q7898372 wd:Q94582474 wd:Q49612 wd:Q1204827 wd:Q719629 wd:Q68307628 wd:Q97855206 wd:Q89733596 wd:Q85637878 wd:Q28057499 wd:Q22079967 ) ] .
+
+ex:Official497 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q28133964 wd:Q15614041 wd:Q64487188 wd:Q99582374 wd:Q15304599 wd:Q99447158 wd:Q62513347 wd:Q99740231 wd:Q29578331 wd:Q17492436 wd:Q96379060 wd:Q30943865 wd:Q1102629 wd:Q85632250 wd:Q28057499 ) ] .
+
+ex:Official498 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q17558104 wd:Q19414112 wd:Q84453920 wd:Q84454740 wd:Q64021532 wd:Q69464718 wd:Q63847959 wd:Q18844389 wd:Q65077112 wd:Q170519 wd:Q19600329 wd:Q20707759 wd:Q130437846 wd:Q115368568 wd:Q99620218 wd:Q63777286 wd:Q130378643 wd:Q3274429 wd:Q128214858 wd:Q18844946 wd:Q16011703 wd:Q107944338 wd:Q18031572 wd:Q56353330 ) ] .
+
+ex:Official499 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q107542665 ) ] .
+
+ex:Official500 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q14918005 ) ] .
+
+ex:Official501 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q66712951 ) ] .
+
+ex:Official502 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q4830453 wd:Q1266169 wd:Q11371 wd:Q6881511 wd:Q891723 wd:Q1941618 wd:Q93429702 wd:Q22687 wd:Q43229 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official503 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q692989 ) ] .
+
+ex:Official504 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q165658 ) ] .
+
+ex:Official505 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q16338 ) ] .
+
+ex:Official506 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q473708 wd:Q56155 ) ] .
+
+ex:Official507 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q60309635 ) ] .
+
+ex:Official508 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q744171 ) ] .
+
+ex:Official509 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q18844946 wd:Q65164802 wd:Q3274429 wd:Q16011703 wd:Q18031572 wd:Q56353330 wd:Q63777286 wd:Q99620218 wd:Q107944338 wd:Q119090835 ) ] .
+
+ex:Official510 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q17517 ) ] .
+
+ex:Official511 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q130378643 ) ] .
+
+ex:Official512 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q8274 wd:Q5398426 wd:Q559618 wd:Q196600 wd:Q21198342 wd:Q63952888 wd:Q20650540 wd:Q100269041 wd:Q220898 wd:Q1047299 wd:Q11086742 wd:Q747381 wd:Q104213567 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official513 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q5369900 ) ] .
+
+ex:Official514 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q2053 ) ] .
+
+ex:Official515 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q174666 ) ] .
+
+ex:Official516 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q848991 wd:Q75 wd:Q73368 ) ] .
+
+ex:Official517 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "domain/range" ;
+    sh:message "P400: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q263655 wd:Q355 ) ] .
+
+ex:Official518 a sh:NodeShape ; sh:targetClass ex:Case_P407 ; ex:label "domain/range" ;
+    sh:message "P407: тип значення не дозволено" ;
+    sh:or ( [ sh:path ex:oAny ; sh:qualifiedValueShape [ sh:in ( wd:Q17376908 wd:Q2092812 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official519 a sh:NodeShape ; sh:targetClass ex:Case_P407 ; ex:label "domain/range" ;
+    sh:message "P407: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q5 wd:Q95074 wd:Q4271324 wd:Q21070598 wd:Q13002315 wd:Q15773317 wd:Q3658341 wd:Q1114461 wd:Q3375722 wd:Q50386450 wd:Q15711870 wd:Q15773347 wd:Q1569167 wd:Q15632617 wd:Q14514600 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official520 a sh:NodeShape ; sh:targetClass ex:Case_P407 ; ex:label "domain/range" ;
+    sh:message "P407: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q11424 wd:Q15416 wd:Q526877 wd:Q5398426 wd:Q117467246 wd:Q63952888 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official521 a sh:NodeShape ; sh:targetClass ex:Case_P407 ; ex:label "domain/range" ;
+    sh:message "P407: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q178528 ) ] .
+
+ex:Official522 a sh:NodeShape ; sh:targetClass ex:Case_P407 ; ex:label "domain/range" ;
+    sh:message "P407: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q185614 ) ] .
+
+ex:Official523 a sh:NodeShape ; sh:targetClass ex:Case_P407 ; ex:label "domain/range" ;
+    sh:message "P407: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q115408318 ) ] .
+
+ex:Official524 a sh:NodeShape ; sh:targetClass ex:Case_P407 ; ex:label "domain/range" ;
+    sh:message "P407: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q112664216 wd:Q1389492 ) ] .
+
+ex:Official525 a sh:NodeShape ; sh:targetClass ex:Case_P407 ; ex:label "domain/range" ;
+    sh:message "P407: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q25559304 ) ] .
+
+ex:Official526 a sh:NodeShape ; sh:targetClass ex:Case_P407 ; ex:label "domain/range" ;
+    sh:message "P407: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in (  ) ] .
+
+ex:Official527 a sh:NodeShape ; sh:targetClass ex:Case_P407 ; ex:label "domain/range" ;
+    sh:message "P407: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q64362981 wd:Q64362982 ) ] .
+
+ex:Official528 a sh:NodeShape ; sh:targetClass ex:Case_P407 ; ex:label "domain/range" ;
+    sh:message "P407: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q133800 wd:Q689894 ) ] .
+
+ex:Official529 a sh:NodeShape ; sh:targetClass ex:Case_P407 ; ex:label "domain/range" ;
+    sh:message "P407: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q689894 ) ] .
+
+ex:Official530 a sh:NodeShape ; sh:targetClass ex:Case_P407 ; ex:label "domain/range" ;
+    sh:message "P407: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in (  ) ] .
+
+ex:Official531 a sh:NodeShape ; sh:targetClass ex:Case_P407 ; ex:label "domain/range" ;
+    sh:message "P407: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q30081 ) ] .
+
+ex:Official532 a sh:NodeShape ; sh:targetClass ex:Case_P407 ; ex:label "domain/range" ;
+    sh:message "P407: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q600499 ) ] .
+
+ex:Official533 a sh:NodeShape ; sh:targetClass ex:Case_P407 ; ex:label "domain/range" ;
+    sh:message "P407: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q4167410 wd:Q559618 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official534 a sh:NodeShape ; sh:targetClass ex:Case_P437 ; ex:label "domain/range" ;
+    sh:message "P437: тип суб'єкта не дозволено" ;
+    sh:or ( [ sh:path ex:sAny ; sh:qualifiedValueShape [ sh:in ( wd:Q386724 wd:Q42848 wd:Q11424 wd:Q82014556 wd:Q2031291 wd:Q7725310 wd:Q17489659 wd:Q844580 ) ] ; sh:qualifiedMinCount 1 ] [ sh:path ex:subject ; sh:in ( wd:Q101002750 ) ] ) .
+
+ex:Official535 a sh:NodeShape ; sh:targetClass ex:Case_P437 ; ex:label "domain/range" ;
+    sh:message "P437: тип значення не дозволено" ;
+    sh:or ( [ sh:path ex:oAny ; sh:qualifiedValueShape [ sh:in ( wd:Q108037652 wd:Q81941037 wd:Q1048236 wd:Q63367831 wd:Q759853 wd:Q1020767 wd:Q81986407 wd:Q682626 wd:Q830450 wd:Q54820071 wd:Q22661286 wd:Q1995395 wd:Q86850 wd:Q26971562 wd:Q190399 wd:Q41349 wd:Q408978 wd:Q394970 wd:Q15416 wd:Q24633474 wd:Q82036085 wd:Q82046811 wd:Q1261026 wd:Q37787110 wd:Q1209283 wd:Q723685 wd:Q1351368 wd:Q105858921 wd:Q55648452 wd:Q220499 wd:Q354004 wd:Q11396303 wd:Q15078788 wd:Q7189615 wd:Q269415 wd:Q340169 wd:Q17994250 wd:Q1714118 wd:Q18602566 wd:Q5227330 wd:Q58901077 wd:Q15116915 wd:Q35140 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official536 a sh:NodeShape ; sh:targetClass ex:Case_P437 ; ex:label "domain/range" ;
+    sh:message "P437: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q105543609 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official537 a sh:NodeShape ; sh:targetClass ex:Case_P437 ; ex:label "domain/range" ;
+    sh:message "P437: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q5 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official538 a sh:NodeShape ; sh:targetClass ex:Case_P437 ; ex:label "domain/range" ;
+    sh:message "P437: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q15632617 wd:Q95074 wd:Q80447738 wd:Q87576284 wd:Q5 wd:Q13406463 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official539 a sh:NodeShape ; sh:targetClass ex:Case_P437 ; ex:label "domain/range" ;
+    sh:message "P437: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q4830453 wd:Q6881511 wd:Q43229 wd:Q11371 wd:Q891723 wd:Q1266169 wd:Q1941618 wd:Q93429702 wd:Q22687 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official540 a sh:NodeShape ; sh:targetClass ex:Case_P437 ; ex:label "domain/range" ;
+    sh:message "P437: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1066707 ) ] .
+
+ex:Official541 a sh:NodeShape ; sh:targetClass ex:Case_P437 ; ex:label "domain/range" ;
+    sh:message "P437: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q4830453 wd:Q35127 wd:Q6881511 wd:Q1668024 wd:Q5 wd:Q43229 wd:Q476028 wd:Q14350 wd:Q1656682 wd:Q1555508 wd:Q515 wd:Q1549591 wd:Q33506 wd:Q99536263 wd:Q1153191 wd:Q17232649 wd:Q484652 wd:Q79913 wd:Q42336871 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official542 a sh:NodeShape ; sh:targetClass ex:Case_P437 ; ex:label "domain/range" ;
+    sh:message "P437: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q612825 wd:Q3220391 wd:Q24657198 wd:Q210337 wd:Q59152282 wd:Q15590336 wd:Q914359 wd:Q2721136 wd:Q1343205 wd:Q5368818 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official543 a sh:NodeShape ; sh:targetClass ex:Case_P437 ; ex:label "domain/range" ;
+    sh:message "P437: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q7302866 wd:Q55850593 wd:Q55850643 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official544 a sh:NodeShape ; sh:targetClass ex:Case_P437 ; ex:label "domain/range" ;
+    sh:message "P437: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q7302866 wd:Q55850593 wd:Q55850643 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official545 a sh:NodeShape ; sh:targetClass ex:Case_P437 ; ex:label "domain/range" ;
+    sh:message "P437: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q17009126 ) ] .
+
+ex:Official546 a sh:NodeShape ; sh:targetClass ex:Case_P437 ; ex:label "domain/range" ;
+    sh:message "P437: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q263655 ) ] .
+
+ex:Official547 a sh:NodeShape ; sh:targetClass ex:Case_P437 ; ex:label "domain/range" ;
+    sh:message "P437: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1052025 wd:Q135288 wd:Q3070866 wd:Q337535 wd:Q1486288 wd:Q59510068 wd:Q368215 wd:Q79576 ) ] .
+
+ex:Official548 a sh:NodeShape ; sh:targetClass ex:Case_P437 ; ex:label "domain/range" ;
+    sh:message "P437: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q848991 ) ] .
+
+ex:Official549 a sh:NodeShape ; sh:targetClass ex:Case_P437 ; ex:label "domain/range" ;
+    sh:message "P437: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q75 wd:Q73368 wd:Q6895044 wd:Q36774 ) ] .
+
+ex:Official550 a sh:NodeShape ; sh:targetClass ex:Case_P4428 ; ex:label "domain/range" ;
+    sh:message "P4428: тип значення не дозволено" ;
+    sh:or ( [ sh:path ex:oAny ; sh:qualifiedValueShape [ sh:in ( wd:Q9143 wd:Q317623 wd:Q40056 wd:Q2101564 wd:Q165194 wd:Q8366 wd:Q1151067 wd:Q691358 wd:Q11266439 wd:Q11348 wd:Q181156 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official551 a sh:NodeShape ; sh:targetClass ex:Case_P495 ; ex:label "domain/range" ;
+    sh:message "P495: тип значення не дозволено" ;
+    sh:or ( [ sh:path ex:oAny ; sh:qualifiedValueShape [ sh:in ( wd:Q6256 wd:Q7275 wd:Q3502482 wd:Q4120211 wd:Q5107 wd:Q1145276 wd:Q3024240 wd:Q161243 wd:Q15239622 wd:Q7840353 wd:Q17334923 wd:Q19953632 wd:Q1072012 wd:Q82794 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official552 a sh:NodeShape ; sh:targetClass ex:Case_P495 ; ex:label "domain/range" ;
+    sh:message "P495: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q4167410 wd:Q5 wd:Q16521 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official553 a sh:NodeShape ; sh:targetClass ex:Case_P495 ; ex:label "domain/range" ;
+    sh:message "P495: тип суб'єкта не дозволено" ;
+    sh:or ( [ sh:path ex:sAny ; sh:qualifiedValueShape [ sh:in ( wd:Q2424752 wd:Q16334295 wd:Q2095 wd:Q187931 wd:Q1778821 wd:Q264965 wd:Q38829 wd:Q2531956 wd:Q2239243 wd:Q1826286 wd:Q33384 wd:Q60733114 wd:Q483394 wd:Q4533081 wd:Q2198855 wd:Q1813494 wd:Q350453 wd:Q11410 wd:Q349 wd:Q28877 wd:Q19861951 wd:Q13002315 wd:Q8192 wd:Q4113741 wd:Q59544 wd:Q82821 wd:Q327496 wd:Q1485500 wd:Q17558136 wd:Q2235308 wd:Q1824109 wd:Q223557 wd:Q14897293 wd:Q130989 wd:Q384748 wd:Q1969448 wd:Q251777 wd:Q20203727 wd:Q17489659 wd:Q31629 wd:Q49371 wd:Q131569 wd:Q321839 wd:Q1572600 wd:Q386724 wd:Q38672 wd:Q117009251 wd:Q42298422 wd:Q7257 wd:Q3241972 wd:Q862597 wd:Q188451 wd:Q2401485 wd:Q16686448 wd:Q8187769 wd:Q1039303 wd:Q66661745 wd:Q1445650 wd:Q16510064 wd:Q17376908 wd:Q110295396 wd:Q15831596 wd:Q24533670 wd:Q101352 wd:Q202444 wd:Q4504495 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official554 a sh:NodeShape ; sh:targetClass ex:Case_P495 ; ex:label "domain/range" ;
+    sh:message "P495: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q482994 wd:Q134556 wd:Q169930 wd:Q108352648 wd:Q108352496 wd:Q108346556 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official555 a sh:NodeShape ; sh:targetClass ex:Case_P495 ; ex:label "domain/range" ;
+    sh:message "P495: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q7302866 wd:Q55850593 wd:Q55850643 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official556 a sh:NodeShape ; sh:targetClass ex:Case_P495 ; ex:label "domain/range" ;
+    sh:message "P495: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q42620 ) ] .
+
+ex:Official557 a sh:NodeShape ; sh:targetClass ex:Case_P495 ; ex:label "domain/range" ;
+    sh:message "P495: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q458 ) ] .
+
+ex:Official558 a sh:NodeShape ; sh:targetClass ex:Case_P495 ; ex:label "domain/range" ;
+    sh:message "P495: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q6583 ) ] .
+
+ex:Official559 a sh:NodeShape ; sh:targetClass ex:Case_P495 ; ex:label "domain/range" ;
+    sh:message "P495: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q650489 ) ] .
+
+ex:Official560 a sh:NodeShape ; sh:targetClass ex:Case_P495 ; ex:label "domain/range" ;
+    sh:message "P495: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q22890 ) ] .
+
+ex:Official561 a sh:NodeShape ; sh:targetClass ex:Case_P495 ; ex:label "domain/range" ;
+    sh:message "P495: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1657833 wd:Q607459 wd:Q872285 wd:Q603624 wd:Q108151641 wd:Q4843341 wd:Q15132899 wd:Q25594375 wd:Q61951161 wd:Q96336410 wd:Q96336606 wd:Q113403829 wd:Q2454900 ) ] .
+
+ex:Official562 a sh:NodeShape ; sh:targetClass ex:Case_P495 ; ex:label "domain/range" ;
+    sh:message "P495: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q219825 wd:Q219817 wd:Q877619 ) ] .
+
+ex:Official563 a sh:NodeShape ; sh:targetClass ex:Case_P495 ; ex:label "domain/range" ;
+    sh:message "P495: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q3331189 wd:Q57933693 wd:Q136832029 wd:Q136747113 wd:Q60997816 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official564 a sh:NodeShape ; sh:targetClass ex:Case_P495 ; ex:label "domain/range" ;
+    sh:message "P495: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q53460949 wd:Q136747030 wd:Q1980247 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official565 a sh:NodeShape ; sh:targetClass ex:Case_P495 ; ex:label "domain/range" ;
+    sh:message "P495: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1072012 ) ] .
+
+ex:Official566 a sh:NodeShape ; sh:targetClass ex:Case_P527 ; ex:label "domain/range" ;
+    sh:message "P527: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q4167410 wd:Q66480449 wd:Q22808320 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official567 a sh:NodeShape ; sh:targetClass ex:Case_P527 ; ex:label "domain/range" ;
+    sh:message "P527: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q21484471 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official568 a sh:NodeShape ; sh:targetClass ex:Case_P527 ; ex:label "domain/range" ;
+    sh:message "P527: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q18616576 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official569 a sh:NodeShape ; sh:targetClass ex:Case_P527 ; ex:label "domain/range" ;
+    sh:message "P527: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q2031291 wd:Q134556 wd:Q482994 wd:Q169930 wd:Q394970 wd:Q1892995 wd:Q492264 wd:Q5049564 wd:Q10590726 wd:Q108352648 wd:Q108352496 wd:Q108346556 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official570 a sh:NodeShape ; sh:targetClass ex:Case_P527 ; ex:label "domain/range" ;
+    sh:message "P527: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q6738447 ) ] .
+
+ex:Official571 a sh:NodeShape ; sh:targetClass ex:Case_P527 ; ex:label "domain/range" ;
+    sh:message "P527: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q34770 ) ] .
+
+ex:Official572 a sh:NodeShape ; sh:targetClass ex:Case_P527 ; ex:label "domain/range" ;
+    sh:message "P527: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q184784 ) ] .
+
+ex:Official573 a sh:NodeShape ; sh:targetClass ex:Case_P527 ; ex:label "domain/range" ;
+    sh:message "P527: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q58090628 wd:Q184292 wd:Q753452 wd:Q133869843 wd:Q1931429 wd:Q16578670 wd:Q20026619 wd:Q41796309 ) ] .
+
+ex:Official574 a sh:NodeShape ; sh:targetClass ex:Case_P527 ; ex:label "domain/range" ;
+    sh:message "P527: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1046817 wd:Q5295 ) ] .
+
+ex:Official575 a sh:NodeShape ; sh:targetClass ex:Case_P527 ; ex:label "domain/range" ;
+    sh:message "P527: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q83341 wd:Q1758065 wd:Q1366737 ) ] .
+
+ex:Official576 a sh:NodeShape ; sh:targetClass ex:Case_P527 ; ex:label "domain/range" ;
+    sh:message "P527: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q4167836 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official577 a sh:NodeShape ; sh:targetClass ex:Case_P527 ; ex:label "domain/range" ;
+    sh:message "P527: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q5295 wd:Q746478 ) ] .
+
+ex:Official578 a sh:NodeShape ; sh:targetClass ex:Case_P527 ; ex:label "domain/range" ;
+    sh:message "P527: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q3425227 ) ] .
+
+ex:Official579 a sh:NodeShape ; sh:targetClass ex:Case_P527 ; ex:label "domain/range" ;
+    sh:message "P527: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q122828012 wd:Q633182 ) ] .
+
+ex:Official580 a sh:NodeShape ; sh:targetClass ex:Case_P527 ; ex:label "domain/range" ;
+    sh:message "P527: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1660161 ) ] .
+
+ex:Official581 a sh:NodeShape ; sh:targetClass ex:Case_P527 ; ex:label "domain/range" ;
+    sh:message "P527: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q123260437 ) ] .
+
+ex:Official582 a sh:NodeShape ; sh:targetClass ex:Case_P527 ; ex:label "domain/range" ;
+    sh:message "P527: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q591707 ) ] .
+
+ex:Official583 a sh:NodeShape ; sh:targetClass ex:Case_P527 ; ex:label "domain/range" ;
+    sh:message "P527: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1541597 wd:Q114894 ) ] .
+
+ex:Official584 a sh:NodeShape ; sh:targetClass ex:Case_P527 ; ex:label "domain/range" ;
+    sh:message "P527: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q110647365 ) ] .
+
+ex:Official585 a sh:NodeShape ; sh:targetClass ex:Case_P527 ; ex:label "domain/range" ;
+    sh:message "P527: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q183484 ) ] .
+
+ex:Official586 a sh:NodeShape ; sh:targetClass ex:Case_P527 ; ex:label "domain/range" ;
+    sh:message "P527: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q5300 ) ] .
+
+ex:Official587 a sh:NodeShape ; sh:targetClass ex:Case_P527 ; ex:label "domain/range" ;
+    sh:message "P527: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q5339 ) ] .
+
+ex:Official588 a sh:NodeShape ; sh:targetClass ex:Case_P527 ; ex:label "domain/range" ;
+    sh:message "P527: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q61855877 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official589 a sh:NodeShape ; sh:targetClass ex:Case_P5436 ; ex:label "domain/range" ;
+    sh:message "P5436: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q4167410 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official590 a sh:NodeShape ; sh:targetClass ex:Case_P571 ; ex:label "суперечності" ;
+    sh:message "P571: має бути одне значення" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:subject ?s ; ex:object ?o . ?s f:P571 ?other . FILTER(STR(?other) != STR(?o)) }""" ] .
+
+ex:Official591 a sh:NodeShape ; sh:targetClass ex:Case_P571 ; ex:label "domain/range" ;
+    sh:message "P571: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q4167410 wd:Q4167836 wd:Q13406463 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official592 a sh:NodeShape ; sh:targetClass ex:Case_P571 ; ex:label "domain/range" ;
+    sh:message "P571: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q11266439 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official593 a sh:NodeShape ; sh:targetClass ex:Case_P571 ; ex:label "domain/range" ;
+    sh:message "P571: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q5 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official594 a sh:NodeShape ; sh:targetClass ex:Case_P571 ; ex:label "domain/range" ;
+    sh:message "P571: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q24634210 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official595 a sh:NodeShape ; sh:targetClass ex:Case_P571 ; ex:label "domain/range" ;
+    sh:message "P571: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q27787439 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official596 a sh:NodeShape ; sh:targetClass ex:Case_P576 ; ex:label "суперечності" ;
+    sh:message "P576: різниця з P571 поза межами" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:subject ?s ; ex:year ?y . ?s f:P571 ?d . BIND(<http://www.w3.org/2001/XMLSchema#integer>(SUBSTR(?d, 1, 4)) AS ?z) FILTER(?y - ?z < 0 || ?y - ?z > 10000) }""" ] .
+
+ex:Official597 a sh:NodeShape ; sh:targetClass ex:Case_P576 ; ex:label "суперечності" ;
+    sh:message "P576: має бути одне значення" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:subject ?s ; ex:object ?o . ?s f:P576 ?other . FILTER(STR(?other) != STR(?o)) }""" ] .
+
+ex:Official598 a sh:NodeShape ; sh:targetClass ex:Case_P576 ; ex:label "domain/range" ;
+    sh:message "P576: тип суб'єкта не дозволено" ;
+    sh:or ( [ sh:path ex:sAny ; sh:qualifiedValueShape [ sh:in ( wd:Q43229 wd:Q56061 wd:Q4406616 wd:Q15275719 wd:Q4164871 wd:Q15642541 wd:Q14897293 wd:Q8445 wd:Q23649976 wd:Q1151067 wd:Q618779 wd:Q8513 wd:Q35127 wd:Q63981919 wd:Q15710813 wd:Q15893266 wd:Q1002697 wd:Q16686448 wd:Q476300 wd:Q16334295 wd:Q2135465 wd:Q1067164 wd:Q170584 wd:Q1221126 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official599 a sh:NodeShape ; sh:targetClass ex:Case_P577 ; ex:label "domain/range" ;
+    sh:message "P577: тип суб'єкта не дозволено" ;
+    sh:or ( [ sh:path ex:sAny ; sh:qualifiedValueShape [ sh:in ( wd:Q386724 wd:Q17737 wd:Q1151067 wd:Q17489659 wd:Q3331189 wd:Q15306849 wd:Q2424752 wd:Q2031291 wd:Q814232 wd:Q121033050 wd:Q1046315 wd:Q179550 wd:Q15938550 wd:Q95074 wd:Q1172486 wd:Q49848 wd:Q1371819 wd:Q141245227 wd:Q134612820 wd:Q74574 wd:Q12139612 wd:Q7397 wd:Q15852209 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official600 a sh:NodeShape ; sh:targetClass ex:Case_P577 ; ex:label "domain/range" ;
+    sh:message "P577: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q11266439 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official601 a sh:NodeShape ; sh:targetClass ex:Case_P577 ; ex:label "domain/range" ;
+    sh:message "P577: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q1371849 wd:Q4167410 wd:Q4167836 wd:Q14204246 wd:Q559618 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official602 a sh:NodeShape ; sh:targetClass ex:Case_P577 ; ex:label "неправдоподібні" ;
+    sh:message "P577: дата поза дозволеними межами" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:year ?y . FILTER(?y < -10000 || ?y > 2150) }""" ] .
+
+ex:Official603 a sh:NodeShape ; sh:targetClass ex:Case_P577 ; ex:label "domain/range" ;
+    sh:message "P577: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q5 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official604 a sh:NodeShape ; sh:targetClass ex:Case_P577 ; ex:label "domain/range" ;
+    sh:message "P577: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q5398426 wd:Q113687694 wd:Q63952888 wd:Q581714 wd:Q14406742 wd:Q121841060 wd:Q213369 wd:Q117467246 wd:Q7058673 wd:Q277759 wd:Q24856 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official605 a sh:NodeShape ; sh:targetClass ex:Case_P577 ; ex:label "domain/range" ;
+    sh:message "P577: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q95074 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official606 a sh:NodeShape ; sh:targetClass ex:Case_P577 ; ex:label "domain/range" ;
+    sh:message "P577: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q69154911 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official607 a sh:NodeShape ; sh:targetClass ex:Case_P577 ; ex:label "domain/range" ;
+    sh:message "P577: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q7302866 wd:Q55850593 wd:Q55850643 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official608 a sh:NodeShape ; sh:targetClass ex:Case_P577 ; ex:label "domain/range" ;
+    sh:message "P577: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q7366 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official609 a sh:NodeShape ; sh:targetClass ex:Case_P6216 ; ex:label "domain/range" ;
+    sh:message "P6216: тип суб'єкта не дозволено" ;
+    sh:or ( [ sh:path ex:sAny ; sh:qualifiedValueShape [ sh:in ( wd:Q386724 wd:Q42848 wd:Q2668072 wd:Q18593264 wd:Q170439 wd:Q7725310 wd:Q115473170 wd:Q14897293 wd:Q558929 wd:Q49848 wd:Q41796 ) ] ; sh:qualifiedMinCount 1 ] [ sh:path ex:subject ; sh:in ( wd:Q820655 ) ] ) .
+
+ex:Official610 a sh:NodeShape ; sh:targetClass ex:Case_P6216 ; ex:label "суперечності" ;
+    sh:message "P6216: має бути одне значення" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:subject ?s ; ex:object ?o . ?s f:P6216 ?other . FILTER(STR(?other) != STR(?o)) }""" ] .
+
+ex:Official611 a sh:NodeShape ; sh:targetClass ex:Case_P6216 ; ex:label "domain/range" ;
+    sh:message "P6216: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q24238356 ) ] .
+
+ex:Official612 a sh:NodeShape ; sh:targetClass ex:Case_P6216 ; ex:label "domain/range" ;
+    sh:message "P6216: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q109332052 ) ] .
+
+ex:Official613 a sh:NodeShape ; sh:targetClass ex:Case_P740 ; ex:label "domain/range" ;
+    sh:message "P740: тип суб'єкта не дозволено" ;
+    sh:or ( [ sh:path ex:sClass ; sh:qualifiedValueShape [ sh:in ( wd:Q43229 wd:Q14623646 wd:Q618779 wd:Q215380 wd:Q2088357 wd:Q9174 wd:Q15275719 wd:Q8436 wd:Q49773 wd:Q2695280 wd:Q1292119 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official614 a sh:NodeShape ; sh:targetClass ex:Case_P740 ; ex:label "неправдоподібні" ;
+    sh:message "P740: суб'єкт і значення не існували одночасно" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:subject ?s ; ex:object ?o . { ?o f:endYear ?e . ?s f:startYear ?b } UNION { ?s f:endYear ?e . ?o f:startYear ?b } FILTER(?e < ?b) }""" ] .
+
+ex:Official615 a sh:NodeShape ; sh:targetClass ex:Case_P921 ; ex:label "domain/range" ;
+    sh:message "P921: тип суб'єкта не дозволено" ;
+    sh:or ( [ sh:path ex:sAny ; sh:qualifiedValueShape [ sh:in ( wd:Q386724 wd:Q16334295 wd:Q1302249 wd:Q483394 wd:Q1656682 wd:Q600134 wd:Q131257 wd:Q1406161 wd:Q676586 wd:Q230788 wd:Q30612 wd:Q1964968 wd:Q23649976 wd:Q192909 wd:Q2904148 wd:Q9388534 wd:Q2668072 wd:Q178059 wd:Q379833 wd:Q21004260 wd:Q278485 wd:Q1298668 wd:Q101965 wd:Q17524420 wd:Q305178 wd:Q170584 wd:Q4503831 wd:Q62090711 wd:Q4915012 wd:Q955824 wd:Q978 wd:Q134995 wd:Q362165 wd:Q3239681 wd:Q151885 wd:Q2416723 wd:Q18593264 wd:Q21484471 wd:Q3689704 wd:Q12139612 wd:Q13406463 wd:Q14204246 wd:Q3026787 wd:Q108163 wd:Q16695773 wd:Q451967 wd:Q309 wd:Q131714 wd:Q20669447 wd:Q4406616 wd:Q190539 wd:Q853614 wd:Q6576792 wd:Q1151067 wd:Q17558136 wd:Q102345381 wd:Q110832782 wd:Q11862829 wd:Q55421512 wd:Q177634 wd:Q2800000 wd:Q10737 wd:Q6056746 wd:Q900406 wd:Q382996 wd:Q856592 wd:Q2684591 wd:Q628523 wd:Q464980 wd:Q4202233 wd:Q180684 wd:Q2334719 wd:Q124301146 wd:Q26256810 wd:Q189533 wd:Q187117 wd:Q184511 wd:Q44619 wd:Q618779 wd:Q2145290 wd:Q187931 wd:Q2472587 wd:Q43229 wd:Q358 wd:Q11016 wd:Q49848 wd:Q3249551 wd:Q11514315 wd:Q63539947 wd:Q1128340 wd:Q5127848 wd:Q58778 wd:Q141439867 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official616 a sh:NodeShape ; sh:targetClass ex:Case_P921 ; ex:label "domain/range" ;
+    sh:message "P921: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q4167836 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official617 a sh:NodeShape ; sh:targetClass ex:Case_P921 ; ex:label "domain/range" ;
+    sh:message "P921: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q5 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official618 a sh:NodeShape ; sh:targetClass ex:Case_P921 ; ex:label "domain/range" ;
+    sh:message "P921: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q503106 wd:Q242492 wd:Q478804 wd:Q231302 wd:Q237338 ) ] .
+
+ex:Official619 a sh:NodeShape ; sh:targetClass ex:Case_P921 ; ex:label "domain/range" ;
+    sh:message "P921: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q16632366 ) ] .
+
+ex:Official620 a sh:NodeShape ; sh:targetClass ex:Case_P921 ; ex:label "domain/range" ;
+    sh:message "P921: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q11753321 wd:Q19887878 wd:Q108094999 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official621 a sh:NodeShape ; sh:targetClass ex:Case_P921 ; ex:label "domain/range" ;
+    sh:message "P921: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q112061883 wd:Q15676570 wd:Q18809529 wd:Q22818153 ) ] .
+
+ex:Official622 a sh:NodeShape ; sh:targetClass ex:Case_P921 ; ex:label "domain/range" ;
+    sh:message "P921: це значення заборонено" ;
+    sh:not [ sh:path ex:object ; sh:in ( wd:Q1054122 ) ] .
+
+ex:Official623 a sh:NodeShape ; sh:targetClass ex:Case_P921 ; ex:label "domain/range" ;
+    sh:message "P921: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q4167410 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official624 a sh:NodeShape ; sh:targetClass ex:Case_P921 ; ex:label "domain/range" ;
+    sh:message "P921: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q69699844 wd:Q61992233 wd:Q86540783 wd:Q111020843 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official625 a sh:NodeShape ; sh:targetClass ex:Case_P9897 ; ex:label "domain/range" ;
+    sh:message "P9897: тип значення не дозволено" ;
+    sh:or ( [ sh:path ex:oClass ; sh:qualifiedValueShape [ sh:in ( wd:Q110910264 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official626 a sh:NodeShape ; sh:targetClass ex:Case_P9897 ; ex:label "domain/range" ;
+    sh:message "P9897: тип суб'єкта не дозволено" ;
+    sh:or ( [ sh:path ex:sAny ; sh:qualifiedValueShape [ sh:in ( wd:Q7889 wd:Q620615 wd:Q166142 ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official627 a sh:NodeShape ; sh:targetClass ex:Case_P9897 ; ex:label "domain/range" ;
+    sh:message "P9897: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q4830453 wd:Q35127 wd:Q6881511 wd:Q166142 wd:Q1668024 wd:Q5 wd:Q43229 wd:Q476028 wd:Q14350 wd:Q1656682 wd:Q1555508 wd:Q515 wd:Q1549591 wd:Q33506 wd:Q99536263 wd:Q1153191 wd:Q17232649 wd:Q484652 wd:Q79913 wd:Q42336871 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official628 a sh:NodeShape ; sh:targetClass ex:Case_P9897 ; ex:label "domain/range" ;
+    sh:message "P9897: властивість несумісна з типом суб'єкта" ;
+    sh:not [ sh:path ex:sType ; sh:qualifiedValueShape [ sh:in ( wd:Q7397 wd:Q166142 wd:Q6368 wd:Q612825 wd:Q3220391 wd:Q24634210 wd:Q24657198 wd:Q210337 wd:Q59152282 wd:Q15590336 wd:Q914359 wd:Q2721136 wd:Q1343205 wd:Q2462003 wd:Q5368818 ) ] ; sh:qualifiedMinCount 1 ] .
+
+ex:Official629 a sh:NodeShape ; sh:targetClass ex:Case_P1072 ; ex:label "типи" ;
+    sh:message "P1072: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official630 a sh:NodeShape ; sh:targetClass ex:Case_P1204 ; ex:label "типи" ;
+    sh:message "P1204: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official631 a sh:NodeShape ; sh:targetClass ex:Case_P136 ; ex:label "типи" ;
+    sh:message "P136: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official632 a sh:NodeShape ; sh:targetClass ex:Case_P137 ; ex:label "типи" ;
+    sh:message "P137: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official633 a sh:NodeShape ; sh:targetClass ex:Case_P144 ; ex:label "типи" ;
+    sh:message "P144: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official634 a sh:NodeShape ; sh:targetClass ex:Case_P1547 ; ex:label "типи" ;
+    sh:message "P1547: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official635 a sh:NodeShape ; sh:targetClass ex:Case_P155 ; ex:label "типи" ;
+    sh:message "P155: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official636 a sh:NodeShape ; sh:targetClass ex:Case_P159 ; ex:label "типи" ;
+    sh:message "P159: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official637 a sh:NodeShape ; sh:targetClass ex:Case_P17 ; ex:label "типи" ;
+    sh:message "P17: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official638 a sh:NodeShape ; sh:targetClass ex:Case_P170 ; ex:label "типи" ;
+    sh:message "P170: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official639 a sh:NodeShape ; sh:targetClass ex:Case_P178 ; ex:label "типи" ;
+    sh:message "P178: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official640 a sh:NodeShape ; sh:targetClass ex:Case_P195 ; ex:label "типи" ;
+    sh:message "P195: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official641 a sh:NodeShape ; sh:targetClass ex:Case_P2283 ; ex:label "типи" ;
+    sh:message "P2283: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official642 a sh:NodeShape ; sh:targetClass ex:Case_P275 ; ex:label "типи" ;
+    sh:message "P275: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official643 a sh:NodeShape ; sh:targetClass ex:Case_P277 ; ex:label "типи" ;
+    sh:message "P277: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official644 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "типи" ;
+    sh:message "P279: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official645 a sh:NodeShape ; sh:targetClass ex:Case_P287 ; ex:label "типи" ;
+    sh:message "P287: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official646 a sh:NodeShape ; sh:targetClass ex:Case_P3033 ; ex:label "типи" ;
+    sh:message "P3033: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official647 a sh:NodeShape ; sh:targetClass ex:Case_P306 ; ex:label "типи" ;
+    sh:message "P306: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official648 a sh:NodeShape ; sh:targetClass ex:Case_P31 ; ex:label "типи" ;
+    sh:message "P31: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official649 a sh:NodeShape ; sh:targetClass ex:Case_P361 ; ex:label "типи" ;
+    sh:message "P361: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official650 a sh:NodeShape ; sh:targetClass ex:Case_P366 ; ex:label "типи" ;
+    sh:message "P366: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official651 a sh:NodeShape ; sh:targetClass ex:Case_P400 ; ex:label "типи" ;
+    sh:message "P400: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official652 a sh:NodeShape ; sh:targetClass ex:Case_P407 ; ex:label "типи" ;
+    sh:message "P407: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official653 a sh:NodeShape ; sh:targetClass ex:Case_P437 ; ex:label "типи" ;
+    sh:message "P437: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official654 a sh:NodeShape ; sh:targetClass ex:Case_P4428 ; ex:label "типи" ;
+    sh:message "P4428: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official655 a sh:NodeShape ; sh:targetClass ex:Case_P495 ; ex:label "типи" ;
+    sh:message "P495: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official656 a sh:NodeShape ; sh:targetClass ex:Case_P527 ; ex:label "типи" ;
+    sh:message "P527: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official657 a sh:NodeShape ; sh:targetClass ex:Case_P6216 ; ex:label "типи" ;
+    sh:message "P6216: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official658 a sh:NodeShape ; sh:targetClass ex:Case_P740 ; ex:label "типи" ;
+    sh:message "P740: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official659 a sh:NodeShape ; sh:targetClass ex:Case_P921 ; ex:label "типи" ;
+    sh:message "P921: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official660 a sh:NodeShape ; sh:targetClass ex:Case_P9897 ; ex:label "типи" ;
+    sh:message "P9897: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official661 a sh:NodeShape ; sh:targetClass ex:Case_P279 ; ex:label "ієрархії" ;
+    sh:message "P279: асиметрична й транзитивна властивість утворює коло" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:subject ?s ; ex:object ?o . ?o f:P279* ?s . }""" ] .
+
+ex:Official662 a sh:NodeShape ; sh:targetClass ex:Case_P361 ; ex:label "ієрархії" ;
+    sh:message "P361: асиметрична й транзитивна властивість утворює коло" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:subject ?s ; ex:object ?o . ?o f:P361* ?s . }""" ] .
+
+ex:Official663 a sh:NodeShape ; sh:targetClass ex:Case_dbo_Software_fileSize ; ex:label "domain/range" ;
+    sh:message "dbo:Software/fileSize: суб'єкт має бути dbo:Software" ;
+    sh:or ( [ sh:path ex:sClass ; sh:qualifiedValueShape [ sh:in ( dbo:Software ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official664 a sh:NodeShape ; sh:targetClass ex:Case_dbo_author ; ex:label "domain/range" ;
+    sh:message "dbo:author: суб'єкт має бути dbo:Work" ;
+    sh:or ( [ sh:path ex:sClass ; sh:qualifiedValueShape [ sh:in ( dbo:Work ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official665 a sh:NodeShape ; sh:targetClass ex:Case_dbo_author ; ex:label "domain/range" ;
+    sh:message "dbo:author: об'єкт має бути dbo:Person" ;
+    sh:or ( [ sh:path ex:oClass ; sh:qualifiedValueShape [ sh:in ( dbo:Person ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official666 a sh:NodeShape ; sh:targetClass ex:Case_dbo_author ; ex:label "типи" ;
+    sh:message "dbo:author: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official667 a sh:NodeShape ; sh:targetClass ex:Case_dbo_computingPlatform ; ex:label "domain/range" ;
+    sh:message "dbo:computingPlatform: суб'єкт має бути dbo:Software" ;
+    sh:or ( [ sh:path ex:sClass ; sh:qualifiedValueShape [ sh:in ( dbo:Software ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official668 a sh:NodeShape ; sh:targetClass ex:Case_dbo_computingPlatform ; ex:label "типи" ;
+    sh:message "dbo:computingPlatform: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official669 a sh:NodeShape ; sh:targetClass ex:Case_dbo_developer ; ex:label "domain/range" ;
+    sh:message "dbo:developer: об'єкт має бути dbo:Agent" ;
+    sh:or ( [ sh:path ex:oClass ; sh:qualifiedValueShape [ sh:in ( dbo:Agent ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official670 a sh:NodeShape ; sh:targetClass ex:Case_dbo_developer ; ex:label "типи" ;
+    sh:message "dbo:developer: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official671 a sh:NodeShape ; sh:targetClass ex:Case_dbo_fileSize ; ex:label "domain/range" ;
+    sh:message "dbo:fileSize: суб'єкт має бути dbo:Work" ;
+    sh:or ( [ sh:path ex:sClass ; sh:qualifiedValueShape [ sh:in ( dbo:Work ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official672 a sh:NodeShape ; sh:targetClass ex:Case_dbo_genre ; ex:label "domain/range" ;
+    sh:message "dbo:genre: об'єкт має бути dbo:Genre" ;
+    sh:or ( [ sh:path ex:oClass ; sh:qualifiedValueShape [ sh:in ( dbo:Genre ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official673 a sh:NodeShape ; sh:targetClass ex:Case_dbo_genre ; ex:label "типи" ;
+    sh:message "dbo:genre: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official674 a sh:NodeShape ; sh:targetClass ex:Case_dbo_influencedBy ; ex:label "типи" ;
+    sh:message "dbo:influencedBy: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official675 a sh:NodeShape ; sh:targetClass ex:Case_dbo_latestPreviewVersion ; ex:label "domain/range" ;
+    sh:message "dbo:latestPreviewVersion: суб'єкт має бути dbo:Software" ;
+    sh:or ( [ sh:path ex:sClass ; sh:qualifiedValueShape [ sh:in ( dbo:Software ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official676 a sh:NodeShape ; sh:targetClass ex:Case_dbo_latestReleaseDate ; ex:label "domain/range" ;
+    sh:message "dbo:latestReleaseDate: суб'єкт має бути dbo:Software" ;
+    sh:or ( [ sh:path ex:sClass ; sh:qualifiedValueShape [ sh:in ( dbo:Software ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official677 a sh:NodeShape ; sh:targetClass ex:Case_dbo_latestReleaseVersion ; ex:label "domain/range" ;
+    sh:message "dbo:latestReleaseVersion: суб'єкт має бути dbo:Software" ;
+    sh:or ( [ sh:path ex:sClass ; sh:qualifiedValueShape [ sh:in ( dbo:Software ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official678 a sh:NodeShape ; sh:targetClass ex:Case_dbo_license ; ex:label "domain/range" ;
+    sh:message "dbo:license: суб'єкт має бути dbo:Work" ;
+    sh:or ( [ sh:path ex:sClass ; sh:qualifiedValueShape [ sh:in ( dbo:Work ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official679 a sh:NodeShape ; sh:targetClass ex:Case_dbo_license ; ex:label "типи" ;
+    sh:message "dbo:license: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official680 a sh:NodeShape ; sh:targetClass ex:Case_dbo_operatingSystem ; ex:label "domain/range" ;
+    sh:message "dbo:operatingSystem: суб'єкт має бути dbo:Software" ;
+    sh:or ( [ sh:path ex:sClass ; sh:qualifiedValueShape [ sh:in ( dbo:Software ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official681 a sh:NodeShape ; sh:targetClass ex:Case_dbo_operatingSystem ; ex:label "типи" ;
+    sh:message "dbo:operatingSystem: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official682 a sh:NodeShape ; sh:targetClass ex:Case_dbo_programmingLanguage ; ex:label "domain/range" ;
+    sh:message "dbo:programmingLanguage: суб'єкт має бути dbo:Software" ;
+    sh:or ( [ sh:path ex:sClass ; sh:qualifiedValueShape [ sh:in ( dbo:Software ) ] ; sh:qualifiedMinCount 1 ] ) .
+
+ex:Official683 a sh:NodeShape ; sh:targetClass ex:Case_dbo_programmingLanguage ; ex:label "типи" ;
+    sh:message "dbo:programmingLanguage: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official684 a sh:NodeShape ; sh:targetClass ex:Case_dbo_type ; ex:label "типи" ;
+    sh:message "dbo:type: значенням має бути сутність, а не літерал" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:object ?o . FILTER(isLiteral(?o)) }""" ] .
+
+ex:Official685 a sh:NodeShape ; sh:targetClass ex:Case_rdf_type ; ex:label "типи" ;
+    sh:message "rdf:type: тип диз'юнктний з іншим типом суб'єкта" ;
+    sh:sparql [ sh:select """PREFIX ex: <http://ex.org/> PREFIX f: <http://ex.org/fact/> SELECT $this WHERE { $this ex:oSub ?a ; ex:sClass ?b . FILTER((?a = <http://dbpedia.org/ontology/Activity> && ?b = <http://dbpedia.org/ontology/Person>) || (?a = <http://dbpedia.org/ontology/Person> && ?b = <http://dbpedia.org/ontology/Activity>) || (?a = <http://dbpedia.org/ontology/Agent> && ?b = <http://dbpedia.org/ontology/Place>) || (?a = <http://dbpedia.org/ontology/Place> && ?b = <http://dbpedia.org/ontology/Agent>) || (?a = <http://dbpedia.org/ontology/Building> && ?b = <http://dbpedia.org/ontology/Person>) || (?a = <http://dbpedia.org/ontology/Person> && ?b = <http://dbpedia.org/ontology/Building>) || (?a = <http://dbpedia.org/ontology/ConveyorSystem> && ?b = <http://dbpedia.org/ontology/Person>) || (?a = <http://dbpedia.org/ontology/Person> && ?b = <http://dbpedia.org/ontology/ConveyorSystem>) || (?a = <http://dbpedia.org/ontology/Dog> && ?b = <http://dbpedia.org/ontology/Cat>) || (?a = <http://dbpedia.org/ontology/Cat> && ?b = <http://dbpedia.org/ontology/Dog>) || (?a = <http://dbpedia.org/ontology/Escalator> && ?b = <http://dbpedia.org/ontology/Person>) || (?a = <http://dbpedia.org/ontology/Person> && ?b = <http://dbpedia.org/ontology/Escalator>) || (?a = <http://dbpedia.org/ontology/Event> && ?b = <http://dbpedia.org/ontology/Person>) || (?a = <http://dbpedia.org/ontology/Person> && ?b = <http://dbpedia.org/ontology/Event>) || (?a = <http://dbpedia.org/ontology/FileSystem> && ?b = <http://dbpedia.org/ontology/Person>) || (?a = <http://dbpedia.org/ontology/Person> && ?b = <http://dbpedia.org/ontology/FileSystem>) || (?a = <http://dbpedia.org/ontology/GeologicalPeriod> && ?b = <http://dbpedia.org/ontology/Person>) || (?a = <http://dbpedia.org/ontology/Person> && ?b = <http://dbpedia.org/ontology/GeologicalPeriod>) || (?a = <http://dbpedia.org/ontology/HistoricalPeriod> && ?b = <http://dbpedia.org/ontology/Person>) || (?a = <http://dbpedia.org/ontology/Person> && ?b = <http://dbpedia.org/ontology/HistoricalPeriod>) || (?a = <http://dbpedia.org/ontology/Mammal> && ?b = <http://dbpedia.org/ontology/Fish>) || (?a = <http://dbpedia.org/ontology/Fish> && ?b = <http://dbpedia.org/ontology/Mammal>) || (?a = <http://dbpedia.org/ontology/MeanOfTransportation> && ?b = <http://dbpedia.org/ontology/Person>) || (?a = <http://dbpedia.org/ontology/Person> && ?b = <http://dbpedia.org/ontology/MeanOfTransportation>) || (?a = <http://dbpedia.org/ontology/Mine> && ?b = <http://dbpedia.org/ontology/Person>) || (?a = <http://dbpedia.org/ontology/Person> && ?b = <http://dbpedia.org/ontology/Mine>) || (?a = <http://dbpedia.org/ontology/Mountain> && ?b = <http://dbpedia.org/ontology/Person>) || (?a = <http://dbpedia.org/ontology/Person> && ?b = <http://dbpedia.org/ontology/Mountain>) || (?a = <http://dbpedia.org/ontology/MovingWalkway> && ?b = <http://dbpedia.org/ontology/Person>) || (?a = <http://dbpedia.org/ontology/Person> && ?b = <http://dbpedia.org/ontology/MovingWalkway>) || (?a = <http://dbpedia.org/ontology/Nebula> && ?b = <http://dbpedia.org/ontology/Person>) || (?a = <http://dbpedia.org/ontology/Person> && ?b = <http://dbpedia.org/ontology/Nebula>) || (?a = <http://dbpedia.org/ontology/On-SiteTransportation> && ?b = <http://dbpedia.org/ontology/Person>) || (?a = <http://dbpedia.org/ontology/Person> && ?b = <http://dbpedia.org/ontology/On-SiteTransportation>) || (?a = <http://dbpedia.org/ontology/Organisation> && ?b = <http://dbpedia.org/ontology/wgs84_pos%3ASpatialThing>) || (?a = <http://dbpedia.org/ontology/wgs84_pos%3ASpatialThing> && ?b = <http://dbpedia.org/ontology/Organisation>) || (?a = <http://dbpedia.org/ontology/PeriodOfArtisticStyle> && ?b = <http://dbpedia.org/ontology/Person>) || (?a = <http://dbpedia.org/ontology/Person> && ?b = <http://dbpedia.org/ontology/PeriodOfArtisticStyle>) || (?a = <http://dbpedia.org/ontology/PrehistoricalPeriod> && ?b = <http://dbpedia.org/ontology/HistoricalPeriod>) || (?a = <http://dbpedia.org/ontology/HistoricalPeriod> && ?b = <http://dbpedia.org/ontology/PrehistoricalPeriod>) || (?a = <http://dbpedia.org/ontology/ProtohistoricalPeriod> && ?b = <http://dbpedia.org/ontology/Person>) || (?a = <http://dbpedia.org/ontology/Person> && ?b = <http://dbpedia.org/ontology/ProtohistoricalPeriod>) || (?a = <http://dbpedia.org/ontology/ReligiousOrganisation> && ?b = <http://dbpedia.org/ontology/wgs84_pos%3ASpatialThing>) || (?a = <http://dbpedia.org/ontology/wgs84_pos%3ASpatialThing> && ?b = <http://dbpedia.org/ontology/ReligiousOrganisation>) || (?a = <http://dbpedia.org/ontology/StarCluster> && ?b = <http://dbpedia.org/ontology/Person>) || (?a = <http://dbpedia.org/ontology/Person> && ?b = <http://dbpedia.org/ontology/StarCluster>) || (?a = <http://dbpedia.org/ontology/TimePeriod> && ?b = <http://dbpedia.org/ontology/Person>) || (?a = <http://dbpedia.org/ontology/Person> && ?b = <http://dbpedia.org/ontology/TimePeriod>) || (?a = <http://dbpedia.org/ontology/Tower> && ?b = <http://dbpedia.org/ontology/Person>) || (?a = <http://dbpedia.org/ontology/Person> && ?b = <http://dbpedia.org/ontology/Tower>) || (?a = <http://dbpedia.org/ontology/UnitOfWork> && ?b = <http://dbpedia.org/ontology/Person>) || (?a = <http://dbpedia.org/ontology/Person> && ?b = <http://dbpedia.org/ontology/UnitOfWork>) || (?a = <http://dbpedia.org/ontology/Work> && ?b = <http://dbpedia.org/ontology/wgs84_pos%3ASpatialThing>) || (?a = <http://dbpedia.org/ontology/wgs84_pos%3ASpatialThing> && ?b = <http://dbpedia.org/ontology/Work>)) }""" ] .

@@ -1,0 +1,3 @@
+﻿id,subject,predicate,object,label_1,label_2,split_at,note_1,note_2,agreed_label,reason
+K0132,FlockDB,instance of,graph database,норма,типи,q2_wrong_type,,,типи,"FlockDB є системою керування базами даних, а не базою даних"
+K0502,Bilby,developer,LIGO Scientific Collaboration,норма,хибний факт,q7_false,,,норма,розробка Bilby йшла на git.ligo.org (AUTHORS.md у bilby-dev/bilby)

@@ -1,0 +1,11 @@
+﻿method,origin,normal,flagged,rate
+shacl_official,природний,99,17,0.1717
+shacl_official,випадковий,148,13,0.0878
+shacl_own,природний,99,26,0.2626
+shacl_own,випадковий,148,2,0.0135
+owl_official,природний,99,1,0.0101
+owl_official,випадковий,148,0,0.0000
+owl_own,природний,99,6,0.0606
+owl_own,випадковий,148,0,0.0000
+type_stats,природний,99,41,0.4141
+type_stats,випадковий,148,25,0.1689

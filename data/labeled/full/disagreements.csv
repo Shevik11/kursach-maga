@@ -1,0 +1,38 @@
+﻿id,subject,predicate,object,label_1,label_2,split_at,note_1,note_2,agreed_label,reason
+K0001,Q11233055,programmed in,Delphi,недолік схеми,норма,q3_schema_flaw,,,недолік схеми,рішення автора: його мітка остаточна
+K0058,Apple Podcasts,dbo:latestReleaseDate,2021-10-25,норма,хибний факт,q7_false,,,норма,рішення автора: його мітка остаточна
+K0082,MPattern,country of origin,Spain,норма,хибний факт,q7_false,,,норма,рішення автора: його мітка остаточна
+K0132,FlockDB,instance of,graph database,норма,типи,q2_wrong_type,,,типи,узгоджено на кроці 5
+K0167,Label (command),dbo:genre,Command (computing),норма,недолік схеми,q3_schema_flaw,,,норма,рішення автора: його мітка остаточна
+K0217,Babel,developer,William Shakespeare,неправдоподібні,domain/range,q4_misfit,,,неправдоподібні,рішення автора: його мітка остаточна
+K0273,De Volkskrant,inception,1919-10-02,норма,хибний факт,q7_false,,,норма,рішення автора: його мітка остаточна
+K0317,Wii Shop Channel,inception,2009-12-12,норма,суперечності,q6_conflict,,,норма,рішення автора: його мітка остаточна
+K0409,AnalyzeG,developer,AnalyzeG,норма,domain/range,q4_misfit,,,норма,рішення автора: його мітка остаточна
+K0424,Direct Rendering Infrastructure  DRI  1,dbo:latestReleaseDate,2012-07-11,норма,суперечності,q6_conflict,,,норма,рішення автора: його мітка остаточна
+K0428,OpenText Together,dbo:programmingLanguage,Java,domain/range,хибний факт,q4_misfit,,,domain/range,рішення автора: його мітка остаточна
+K0470,Simple Desktop Display Manager,dbo:developer,LXQt,domain/range,недолік схеми,q3_schema_flaw,,,domain/range,рішення автора: його мітка остаточна
+K0486,Mariam Sagnon,operating system,Wireshark,domain/range,суперечності,q4_misfit,,,domain/range,рішення автора: його мітка остаточна
+K0495,TSS (operating system),dbo:developer,Rome,domain/range,суперечності,q4_misfit,,,domain/range,рішення автора: його мітка остаточна
+K0502,Bilby,developer,LIGO Scientific Collaboration,норма,хибний факт,q7_false,,,норма,узгоджено на кроці 5
+K0569,Management and Economic Simulation Exercise,rdf:type,dbo:Event,типи,норма,q2_wrong_type,,,типи,рішення автора: його мітка остаточна
+K0782,Rhino (JavaScript engine),dbp:developer,1997,типи,суперечності,q2_wrong_type,,,типи,рішення автора: його мітка остаточна
+K0786,input method,subclass of,kanji-kana mixed conversion,ієрархії,норма,q1_cycle,,,ієрархії,рішення автора: його мітка остаточна
+K0838,UdaanBill,developer,UdaanBill,domain/range,норма,q4_misfit,,,domain/range,рішення автора: його мітка остаточна
+K0847,emacs-treeview,inception,2019-04-08,суперечності,хибний факт,q6_conflict,,,суперечності,рішення автора: його мітка остаточна
+K0864,Federated Wiki,inception,2013-12-07,суперечності,хибний факт,q6_conflict,,,суперечності,рішення автора: його мітка остаточна
+K0918,TSS (operating system),dbo:developer,Plato,неправдоподібні,domain/range,q4_misfit,,,неправдоподібні,рішення автора: його мітка остаточна
+K0938,SuiteDash,inception,2015,суперечності,хибний факт,q6_conflict,,,суперечності,рішення автора: його мітка остаточна
+K0993,HAMMER2,developer,DragonFly BSD,domain/range,недолік схеми,q3_schema_flaw,,,domain/range,рішення автора: його мітка остаточна
+K1027,Saudira,location of formation,Yogyakarta,недолік схеми,норма,q3_schema_flaw,,,недолік схеми,рішення автора: його мітка остаточна
+K1075,Isadora (software),dbo:latestReleaseVersion,3.2.6,норма,хибний факт,q7_false,,,норма,рішення автора: його мітка остаточна
+K1119,Annuaire de la noblesse de France et des maisons souveraines de l'Europe,inception,1854,норма,хибний факт,q7_false,,,норма,рішення автора: його мітка остаточна
+K1188,Photo Gear News,number of viewers/listeners,7384700,норма,хибний факт,q7_false,,,норма,рішення автора: його мітка остаточна
+K1221,Wikicurrícula Uy,based on,Wikicurricula,суперечності,хибний факт,q6_conflict,,,суперечності,рішення автора: його мітка остаточна
+K1228,android-tools,programmed in,CMake,недолік схеми,domain/range,q3_schema_flaw,,,недолік схеми,рішення автора: його мітка остаточна
+K1286,Blender,publication date,1994-01-02,суперечності,хибний факт,q6_conflict,,,суперечності,рішення автора: його мітка остаточна
+K1299,-ElsevierSoftwareX-,instance of,software,норма,типи,q2_wrong_type,,,норма,рішення автора: його мітка остаточна
+K1317,ExtendScript,dbo:latestReleaseVersion,4.0.0.1 (CC),недолік схеми,норма,q3_schema_flaw,,,недолік схеми,рішення автора: його мітка остаточна
+K1352,BinTube,dbo:genre,Newsreader (Usenet),норма,недолік схеми,q3_schema_flaw,,,норма,рішення автора: його мітка остаточна
+K1379,ArcGIS,programmed in,Visual C++,недолік схеми,норма,q3_schema_flaw,,,недолік схеми,рішення автора: його мітка остаточна
+K1420,GameTap,dbo:developer,Metaboli,недолік схеми,норма,q3_schema_flaw,,,недолік схеми,рішення автора: його мітка остаточна
+K1441,3dRudder Driver for SteamVR,developer,Plato,неправдоподібні,domain/range,q4_misfit,,,неправдоподібні,рішення автора: його мітка остаточна
